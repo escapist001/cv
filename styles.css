@@ -15,6 +15,7 @@
 :root {
   color-scheme: light;
   --canvas: #f5f2ea;
+  --canvas-wash: #eaddc8;
   --paper: #fefcf7;
   --panel: #eeebe1;
   --ink: #1d201d;
@@ -28,6 +29,7 @@
   --art-light: #fffaf0;
   --art-shadow: #695d4a45;
   --chip: #e9e5da;
+  --project-icon: #eee5d7;
   --nav-height: 4.25rem;
   --wrap: 75rem;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
@@ -39,6 +41,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --canvas: #171916;
+  --canvas-wash: #2d281f;
   --paper: #232620;
   --panel: #20231d;
   --ink: #f4f1e9;
@@ -52,11 +55,17 @@
   --art-light: #35372d;
   --art-shadow: #080905a6;
   --chip: #30342b;
+  --project-icon: #54473c;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; color: var(--ink); background: var(--canvas); font: 400 1.0625rem/1.55 var(--body); }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: radial-gradient(ellipse min(65rem, 94vw) 30rem at 85% 2rem, var(--canvas-wash), transparent 80%), var(--canvas);
+  font: 400 1.0625rem/1.55 var(--body);
+}
 body, input, button { font-synthesis: none; }
 h1, h2, h3, p, figure, dl, dd { margin: 0; }
 a { color: inherit; }
@@ -221,6 +230,20 @@ main:focus { outline: none; }
   perspective: 54rem;
   background: radial-gradient(ellipse at 50% 51%, var(--art-light), transparent 68%);
 }
+/* Сетка заметна только за объектом и плавно исчезает у края. */
+.hero-art::before {
+  content: "";
+  position: absolute;
+  inset: -5%;
+  z-index: -1;
+  --grid-line: color-mix(in srgb, var(--muted) 17%, transparent);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 2.15rem 2.15rem;
+  background-position: center;
+  mask-image: radial-gradient(ellipse, #000 12%, transparent 70%);
+  pointer-events: none;
+}
+
 .hero-art-frame {
   width: min(98%, 24.5rem);
   aspect-ratio: 1;
@@ -311,9 +334,10 @@ main:focus { outline: none; }
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: .68rem;
-  background: var(--panel);
+  padding: clamp(.35rem, .75vw, .7rem);
+  object-fit: contain;
+  border-radius: .72rem;
+  background: var(--project-icon);
 }
 .project-body { grid-area: body; min-width: 0; }
 .project h3 { text-wrap: pretty; font-size: clamp(1.255rem, 2vw, 1.55rem); }
@@ -423,6 +447,7 @@ main:focus { outline: none; }
   .hero-role { margin-top: .65rem; font-size: .98rem; overflow-wrap: anywhere; }
   .hero-detail { grid-column: 1 / -1; }
   .hero-art { grid-row: 1; aspect-ratio: 1; }
+  .hero-art::before { display: none; }
   .hero-art-frame { width: 112%; max-width: none; }
   .hero-art img { filter: drop-shadow(0 .45rem .65rem var(--art-shadow)); }
   .hero-lead { max-width: 42ch; }
@@ -456,7 +481,13 @@ main:focus { outline: none; }
   .navigation a::after, .button, .theme-btn, .project-links svg { transition: none; }
 }
 
+@media (prefers-contrast: more) {
+  body { background: var(--canvas); }
+  .hero-art::before { display: none; }
+}
+
 @media print {
+  body { background: var(--canvas); }
   :root, :root[data-theme="dark"] {
     --canvas: #fff;
     --paper: #fff;

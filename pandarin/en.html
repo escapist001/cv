@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Chinese learning app with listening exercises, handwriting practice, and spaced repetition. Repetition works on two timescales. During a lesson, the app can change the exercise queue. Between lessons, each word has its own review date.">
+  <title>Pandarin — How a lesson works | Danila Mazov</title>
+  <link rel="alternate" hreflang="ru" href="index.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="case.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Case study navigation">
+      <a href="../en.html#projects"><span class="back-arrow" aria-hidden="true">←</span>Back to CV</a>
+      <a href="index.html" lang="ru" hreflang="ru">Русский</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>Pandarin</h1>
+        <p class="lead">A Chinese learning app with listening exercises, handwriting practice, and spaced repetition.</p>
+        <p class="intro">I separated lesson planning from answer handling. When a learner misses a question, the app can offer an easier version while preserving the result of the first attempt.</p>
+        <a class="button" href="#answer">Follow an answer<span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-shot">
+        <img class="shot" src="media/writing.webp" width="800" height="1296" alt="The handwriting screen shows 你 with a stroke highlighted and controls to watch or practise drawing it.">
+        <figcaption>Handwriting practice. Learners can watch the stroke order and then draw the character themselves.</figcaption>
+      </figure>
+    </div>
+    <section aria-labelledby="flow-title">
+      <h2 id="flow-title">From vocabulary to the next review</h2>
+      <p class="section-intro">Repetition works on two timescales. During a lesson, the app can change the exercise queue. Between lessons, each word has its own review date.</p>
+      <ol class="flow" aria-label="Modules in processing order">
+        <li><span class="tech" lang="en">content</span><h3>Lesson vocabulary</h3><p>A lesson ID selects its words and examples. Each subsequent exercise refers to a word by its stable ID.</p></li>
+        <li><span class="tech" lang="en">lessonFlow</span><h3>Exercise plan</h3><p>The planner groups words and mixes introductions with questions. Each question carries a flag that determines whether its answer affects the review schedule.</p></li>
+        <li><span class="tech" lang="en">flowRunner</span><h3>Lesson queue</h3><p>The runner removes the current question. After a mistake, it inserts an easier version after the next two steps, or at the end if fewer steps remain.</p></li>
+        <li><span class="tech" lang="en">SRS</span><h3>Review schedule</h3><p>The screen sends only graded answers to the spaced repetition system. A card’s level determines which day the word comes up for review.</p></li>
+      </ol>
+    </section>
+    <section class="example" id="answer" aria-labelledby="example-title">
+      <figure>
+        <img class="shot" src="media/listening.webp" width="800" height="1296" loading="lazy" alt="A listening exercise with a prompt, an audio playback button, and answer choices in Russian.">
+        <figcaption>Listening practice. The learner plays a word and selects its meaning.</figcaption>
+      </figure>
+      <div>
+        <h2 id="example-title">What happens after an answer?</h2>
+        <p class="section-intro">In this illustrative scenario, card A starts at review level two. Select an outcome to see what changes after a graded question.</p>
+        <div class="cases">
+          <details name="outcome" open><summary>Incorrect answer</summary><p>Card A returns to level one and is due tomorrow. An easier question with two options appears later in the same lesson. This practice question helps reinforce the word and leaves the scheduled review date intact.</p></details>
+          <details name="outcome"><summary>Correct answer</summary><p>Card A advances to level three. Its next review is due in three days. The current question ends and the learner moves on to the next exercise.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <a href="../en.html#projects">Back to projects</a><span>Screenshots from the app. The product’s source code is private.</span>
+  </div></footer>
+</body>
+</html>

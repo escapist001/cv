@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Тренажёр китайского языка с упражнениями на слух, тренировкой письма и интервальным повторением. У повторения два масштаба. Внутри урока приложение меняет очередь упражнений. Между занятиями оно хранит для каждого слова дату следующей проверки.">
+  <title>Пандарин — как устроен урок | Данила Мазов</title>
+  <link rel="alternate" hreflang="ru" href="index.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="case.css">
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header>
+    <nav class="wrap" aria-label="Навигация по кейсу">
+      <a href="../index.html#projects"><span class="back-arrow" aria-hidden="true">←</span>К резюме</a>
+      <a href="en.html" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>Пандарин</h1>
+        <p class="lead">Тренажёр китайского языка с упражнениями на слух, тренировкой письма и интервальным повторением.</p>
+        <p class="intro">В приложении я разделил план урока и правила обработки ответов. Если ученик ошибся, тот же вопрос можно вернуть в более простой форме, сохранив результат первой попытки.</p>
+        <a class="button" href="#answer">Разобрать один ответ<span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-shot">
+        <img class="shot" src="media/writing.webp" width="800" height="1296" alt="Экран письма с иероглифом 你, выделенной чертой и кнопками «Показать» и «Писать».">
+        <figcaption>Тренировка письма. Можно посмотреть порядок черт и написать иероглиф самостоятельно.</figcaption>
+      </figure>
+    </div>
+    <section aria-labelledby="flow-title">
+      <h2 id="flow-title">От словаря до следующего повторения</h2>
+      <p class="section-intro">У повторения два масштаба. Внутри урока приложение меняет очередь упражнений. Между занятиями оно хранит для каждого слова дату следующей проверки.</p>
+      <ol class="flow" aria-label="Модули по порядку обработки">
+        <li><span class="tech" lang="en">content</span><h3>Словарь урока</h3><p>По идентификатору урока выбираются слова и примеры. Каждый следующий шаг ссылается на слово по его постоянному идентификатору.</p></li>
+        <li><span class="tech" lang="en">lessonFlow</span><h3>План упражнений</h3><p>Планировщик разбивает слова на группы, чередует знакомство и вопросы. У каждого вопроса есть признак, влияет ли ответ на расписание.</p></li>
+        <li><span class="tech" lang="en">flowRunner</span><h3>Очередь урока</h3><p>Обработчик снимает текущий вопрос с очереди. При ошибке он добавляет упрощённый вариант после двух следующих шагов. Если осталось меньше шагов, повтор встаёт в конец.</p></li>
+        <li><span class="tech" lang="en">SRS</span><h3>Расписание повторений</h3><p>Экран передаёт в систему интервальных повторений только проверочные ответы. Ступень карточки определяет, в какой день снова показать слово.</p></li>
+      </ol>
+    </section>
+    <section class="example" id="answer" aria-labelledby="example-title">
+      <figure>
+        <img class="shot" src="media/listening.webp" width="800" height="1296" loading="lazy" alt="Учебный экран с подсказкой «Что это за слово?», кнопкой воспроизведения и вариантами значения.">
+        <figcaption>Проверка на слух. Ученик слушает слово и выбирает его значение.</figcaption>
+      </figure>
+      <div>
+        <h2 id="example-title">Что происходит после ответа</h2>
+        <p class="section-intro">Учебный пример с условной карточкой А на второй ступени повторения. Выбери исход проверочного вопроса, чтобы проследить изменения.</p>
+        <div class="cases">
+          <details name="outcome" open><summary>Ответ с ошибкой</summary><p>Карточка А возвращается на первую ступень. Следующая проверка назначена на завтра. Ещё в этом уроке появится облегчённый вопрос с двумя вариантами. Ответ на него помогает закрепить слово и сохраняет назначенную дату.</p></details>
+          <details name="outcome"><summary>Верный ответ</summary><p>Карточка А переходит на третью ступень. Следующая проверка назначена через три дня. Текущий вопрос завершается, и урок продолжается со следующего шага.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <a href="../index.html#projects">Вернуться к проектам</a><span>Скриншоты из приложения. Исходный код продукта закрыт.</span>
+  </div></footer>
+</body>
+</html>
