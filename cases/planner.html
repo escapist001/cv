@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Бот превращает русскую фразу в задачу с датой и повтором, показывает расписание и присылает напоминания.">
+  <title>Планер для Telegram | Данила Мазов</title>
+  <link rel="alternate" hreflang="ru" href="planner.html">
+  <link rel="alternate" hreflang="en" href="planner-en.html">
+  <script src="../pandarin/theme.js"></script>
+  <link rel="stylesheet" href="../media/fonts/fonts.css">
+  <link rel="stylesheet" href="case.css?v=2">
+  <script defer src="case.js"></script>
+  <link rel="icon" href="../media/cut-icon.png" type="image/png">
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="case-header">
+    <nav class="wrap" aria-label="Навигация по кейсу">
+      <a href="../index.html#projects"><span aria-hidden="true">←</span>К проектам</a>
+      <a href="planner-en.html" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="stack" lang="en">JavaScript · Cloudflare Workers · D1</p>
+        <h1>Планер для Telegram</h1>
+        <p class="lead">Бот превращает русскую фразу в задачу с датой и повтором, показывает расписание и присылает напоминания.</p>
+        <p class="intro">Я написал разбор русских дат и расчёт повторов. После отметки «Готово» бот закрывает текущую задачу и сохраняет следующий экземпляр в одной транзакции.</p>
+        <a class="hero-action" href="#example">Разобрать фразу<span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-art">
+        <img src="art/planner.webp" width="1920" height="1080" loading="eager" decoding="async" alt="Объёмная модель настольного календаря.">
+      </figure>
+    </div>
+    <section class="example" id="example" aria-labelledby="example-title" data-interaction="planner">
+      <div class="example-copy">
+        <h2 id="example-title">От фразы до даты в календаре</h2>
+        <p>На трёх учебных фразах видно, как планер определяет срок и повтор. После отметки «Готово» разовая задача закрывается, а повторяющаяся получает следующий срок.</p>
+      </div>
+      <div class="planner">
+        <p class="planner-today">Сегодня в примере <strong><time datetime="2026-11-27T11:00:00+03:00">27 ноября 2026, 11:00</time> по Москве</strong></p>
+        <div class="planner-board">
+          <div class="phrase-list" data-controls hidden role="group" aria-label="Фразы для разбора">
+            <button type="button" class="phrase" data-choice="weekly" aria-pressed="false"><span lang="ru">каждый вторник в 10 проверить сборку</span></button>
+            <button type="button" class="phrase" data-choice="relative" aria-pressed="false"><span lang="ru">через 2 часа отправить отчёт</span></button>
+            <button type="button" class="phrase" data-choice="weekdays" aria-pressed="false"><span lang="ru">по будням в 9 сверить расписание</span></button>
+          </div>
+          <div class="calendar">
+            <article class="date-page" data-answer="weekly">
+              <h3>Проверить сборку</h3>
+              <p class="date-original" lang="ru">каждый вторник в 10 проверить сборку</p>
+              <time class="date-face" datetime="2026-12-01T10:00:00+03:00">
+                <span class="date-leaf"><strong>01</strong><span>декабря 2026</span></span>
+                <span class="date-clock"><span>Вторник</span><strong>10:00</strong></span>
+              </time>
+              <dl class="date-repeat">
+                <div><dt>Повтор</dt><dd>Каждый вторник</dd></div>
+                <div data-next-due><dt>Следующий срок</dt><dd><time datetime="2026-12-08T10:00:00+03:00">8 декабря в 10:00</time></dd></div>
+              </dl>
+            </article>
+            <article class="date-page" data-answer="relative">
+              <h3>Отправить отчёт</h3>
+              <p class="date-original" lang="ru">через 2 часа отправить отчёт</p>
+              <time class="date-face" datetime="2026-11-27T13:00:00+03:00">
+                <span class="date-leaf"><strong>27</strong><span>ноября 2026</span></span>
+                <span class="date-clock"><span>Пятница</span><strong>13:00</strong></span>
+              </time>
+              <dl class="date-repeat">
+                <div><dt>Повтор</dt><dd>Без повтора</dd></div>
+              </dl>
+            </article>
+            <article class="date-page" data-answer="weekdays">
+              <h3>Сверить расписание</h3>
+              <p class="date-original" lang="ru">по будням в 9 сверить расписание</p>
+              <time class="date-face" datetime="2026-11-30T09:00:00+03:00">
+                <span class="date-leaf"><strong>30</strong><span>ноября 2026</span></span>
+                <span class="date-clock"><span>Понедельник</span><strong>09:00</strong></span>
+              </time>
+              <dl class="date-repeat">
+                <div><dt>Повтор</dt><dd>По будням</dd></div>
+                <div data-next-due><dt>Следующий срок</dt><dd><time datetime="2026-12-01T09:00:00+03:00">1 декабря в 09:00</time></dd></div>
+              </dl>
+            </article>
+          </div>
+          <div class="planner-actions" data-planner-actions data-advanced="Текущая задача закрыта. В календаре следующий срок." data-completed="Разовая задача выполнена." hidden>
+            <button type="button" class="control control-primary" data-done>Готово</button>
+            <button type="button" class="control" data-reset>Сбросить пример</button>
+            <p data-planner-result hidden></p>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" role="status" aria-atomic="true"></p>
+    </section>
+    <section class="project-links" aria-label="Демо и исходный код">
+      <p>В браузерном демо можно ввести свою фразу по-русски. Оно использует тот же парсер дат и расчёт повторов, что и бот.</p>
+      <div>
+        <a href="https://escapist001.github.io/tg-planner/">Открыть демо парсера<span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/escapist001/tg-planner">Код и настройка бота<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../index.html#projects">Вернуться к проектам</a>
+    <span>Данила Мазов</span>
+  </div></footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Дашборд закупок учебного оборудования помогает поставщику оценить спрос в регионе, типичную цену лота и сезонность.">
+  <title>Радар госзаказа | Данила Мазов</title>
+  <link rel="alternate" hreflang="ru" href="radar.html">
+  <link rel="alternate" hreflang="en" href="radar-en.html">
+  <script src="../pandarin/theme.js"></script>
+  <link rel="stylesheet" href="../media/fonts/fonts.css">
+  <link rel="stylesheet" href="case.css?v=2">
+  <script defer src="case.js"></script>
+  <link rel="icon" href="../media/cut-icon.png" type="image/png">
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="case-header">
+    <nav class="wrap" aria-label="Навигация по кейсу">
+      <a href="../index.html#projects"><span aria-hidden="true">←</span>К проектам</a>
+      <a href="radar-en.html" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="stack" lang="en">Python · React · TypeScript · D3</p>
+        <h1>Радар госзаказа</h1>
+        <p class="lead">Дашборд закупок учебного оборудования помогает поставщику оценить спрос в регионе, типичную цену лота и сезонность.</p>
+        <p class="intro">Я связал объявления, протоколы и контракты из открытых данных ЕИС по номеру закупки и собрал на этих данных карту и отчёты.</p>
+        <a class="hero-action" href="#example">Отфильтровать закупки<span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-art">
+        <img src="art/radar.webp" width="1920" height="1080" loading="eager" decoding="async" alt="Объёмная модель радара с отмеченными точками выборки.">
+      </figure>
+    </div>
+    <section class="example" id="example" aria-labelledby="example-title" data-interaction="radar">
+      <div class="example-copy">
+        <h2 id="example-title">Как меняется срез закупок</h2>
+        <p>В учебном примере шесть вымышленных лотов. Выбери регион и закон. Счётчик и сумма начальных цен обновятся по лотам, которые подходят под оба условия.</p>
+      </div>
+      <div class="radar">
+        <form class="radar-controls" hidden>
+          <label>Регион
+            <select name="region">
+              <option value="">Все регионы</option>
+              <option value="moscow">Москва</option>
+              <option value="tatarstan">Татарстан</option>
+              <option value="perm">Пермский край</option>
+            </select>
+          </label>
+          <label>Закон
+            <select name="law">
+              <option value="">Все законы</option>
+              <option value="44">44-ФЗ</option>
+              <option value="223">223-ФЗ</option>
+            </select>
+          </label>
+        </form>
+        <div class="radar-body">
+          <div class="radar-disc" aria-hidden="true">
+            <div class="radar-sweep"></div>
+            <i data-mark="moscow-1" style="--x: 32%; --y: 25%"></i>
+            <i data-mark="moscow-2" style="--x: 43%; --y: 40%"></i>
+            <i data-mark="moscow-3" style="--x: 27%; --y: 51%"></i>
+            <i data-mark="tatarstan-1" style="--x: 64%; --y: 38%"></i>
+            <i data-mark="tatarstan-2" style="--x: 70%; --y: 54%"></i>
+            <i data-mark="perm-1" style="--x: 48%; --y: 72%"></i>
+          </div>
+          <div class="radar-result">
+            <dl class="radar-metrics">
+              <div><dt>Лоты</dt><dd data-count>6</dd></div>
+              <div><dt>Сумма начальных цен</dt><dd data-total>1 560 000 ₽</dd></div>
+            </dl>
+            <p class="radar-lot-detail" data-lot-details hidden>
+              <span data-lot-title>Выбери лот, чтобы увидеть его вклад</span>
+              <span data-lot-contribution hidden><strong data-lot-share></strong> от суммы среза</span>
+            </p>
+            <ul class="radar-lots" aria-label="Лоты в выборке">
+              <li data-lot="moscow-1" data-region="moscow" data-law="44" data-price="420000"><span>Москва<small>44-ФЗ</small></span><strong>420 000 ₽</strong></li>
+              <li data-lot="moscow-2" data-region="moscow" data-law="44" data-price="180000"><span>Москва<small>44-ФЗ</small></span><strong>180 000 ₽</strong></li>
+              <li data-lot="moscow-3" data-region="moscow" data-law="223" data-price="260000"><span>Москва<small>223-ФЗ</small></span><strong>260 000 ₽</strong></li>
+              <li data-lot="tatarstan-1" data-region="tatarstan" data-law="44" data-price="320000"><span>Татарстан<small>44-ФЗ</small></span><strong>320 000 ₽</strong></li>
+              <li data-lot="tatarstan-2" data-region="tatarstan" data-law="223" data-price="150000"><span>Татарстан<small>223-ФЗ</small></span><strong>150 000 ₽</strong></li>
+              <li data-lot="perm-1" data-region="perm" data-law="44" data-price="230000"><span>Пермский край<small>44-ФЗ</small></span><strong>230 000 ₽</strong></li>
+            </ul>
+            <p class="empty" data-empty hidden>В учебном наборе нет лотов с таким сочетанием.</p>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" role="status" aria-atomic="true"></p>
+    </section>
+    <section class="project-links" aria-label="Демо и исходный код">
+      <p>В рабочем дашборде фильтры применяются к сохранённой выборке ЕИС. Снижение цены там считают от начальной до предложения победителя, если оно известно.</p>
+      <div>
+        <a href="https://escapist001.github.io/edu-procurement/">Открыть рабочий дашборд<span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/escapist001/edu-procurement">Исходный код и описание данных<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../index.html#projects">Вернуться к проектам</a>
+    <span>Данила Мазов</span>
+  </div></footer>
+</body>
+</html>

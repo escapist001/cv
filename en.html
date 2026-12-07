@@ -19,10 +19,12 @@
   <meta property="og:image:alt" content="Danila Mazov — Full-stack Developer">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="media/cut-icon.png" type="image/png">
-  <link rel="preload" href="media/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="media/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script src="app.js?v=3"></script>
+  <link rel="preload" href="media/fonts/brygada-1918.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="media/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script src="app.js?v=4"></script>
+  <script type="module" src="artwork.js?v=7"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -49,7 +51,7 @@
   <main id="top" tabindex="-1">
     <header class="hero wrap">
       <div class="hero-identity">
-        <h1>Danila Mazov</h1>
+        <h1><span class="hero-name">Danila</span> <span class="hero-name">Mazov</span></h1>
         <p class="hero-role">Full-stack Developer</p>
       </div>
       <div class="hero-detail">
@@ -59,9 +61,18 @@
           <a class="button button-quiet" href="#projects">Projects<span class="first-project">· Pandarin</span><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v10m-4-4 4 4 4-4"/></svg></a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="hero-art-frame">
-          <img src="media/cut-768.webp" srcset="media/cut-384.webp 384w, media/cut-768.webp 768w, media/cut-1152.webp 1152w" sizes="(max-width: 42rem) 32vw, (max-width: 68rem) 38vw, 420px" width="768" height="768" alt="" fetchpriority="high" decoding="async">
+      <div class="hero-art" data-cut>
+        <div class="hero-art-frame" id="cut-frame" aria-hidden="true" data-cut-frame>
+          <img class="cut-poster" src="media/cut/rest-768.webp?v=2" srcset="media/cut/rest-384.webp?v=2 384w, media/cut/rest-768.webp?v=2 768w, media/cut/rest-1152.webp?v=2 1152w" sizes="(max-width: 42rem) 32vw, (max-width: 68rem) 38vw, 420px" width="768" height="768" alt="" fetchpriority="high" decoding="async">
+          <img class="cut-still" data-cut-still data-src="media/cut/open-768.webp?v=2" width="768" height="768" alt="" decoding="async">
+          <canvas class="cut-canvas"></canvas>
+        </div>
+        <div class="cut-controls">
+          <button class="cut-button" type="button" aria-controls="cut-frame" data-cut-toggle data-open="Open the object" data-close="Reassemble" data-loading="Loading the 3D model" data-materials="Three layers: aluminium, glass and enamel. Inside are a guide rail and a moving shuttle." data-error="The cutaway could not be opened" hidden>
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 7-4 7 4-7 4-7-4Zm0 4 7 4 7-4m-14 4 7 4 7-4"/></svg>
+            <span>Open the object</span>
+          </button>
+          <span class="cut-status" role="status"></span>
         </div>
       </div>
     </header>
@@ -139,7 +150,7 @@
         <h2 class="section-title" id="projects-title">Projects</h2>
         <div class="project-list">
           <article class="project">
-            <img class="project-image" src="media/pandarin-icon.webp" alt="" width="384" height="384" decoding="async">
+            <img class="project-image" src="media/pandarin-icon.webp?v=2" alt="" width="384" height="384" decoding="async">
             <div class="project-body">
               <h3>Pandarin</h3>
               <p>A Chinese learning app with spaced repetition, character practice, and cross-device progress sync.</p>
@@ -151,38 +162,41 @@
             </div>
           </article>
           <article class="project">
-            <img class="project-image" src="media/ocpp-icon.webp" alt="" width="384" height="384" decoding="async" loading="lazy">
+            <img class="project-image" src="media/ocpp-icon.webp?v=2" alt="" width="384" height="384" decoding="async" loading="lazy">
             <div class="project-body">
               <h3>EV Charger Monitoring</h3>
               <p>Drawing on my work with EV chargers, I independently built an open-source server and dashboard. The server ingests telemetry over OCPP 1.6, and the dashboard receives updates over WebSocket.</p>
               <p class="project-detail">Added a simulator and automated tests to verify scenarios without physical chargers.</p>
               <p class="project-stack">Python · FastAPI · WebSockets · OCPP 1.6 · pytest</p>
               <div class="project-links">
+                <a href="cases/ocpp-en.html">How it works<svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9h10m-4-4 4 4-4 4"/></svg></a>
                 <a href="https://escapist001.github.io/ocpp-monitor/" target="_blank" rel="noopener">Open the demo <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M6 6h8v8"/></svg></a>
                 <a href="https://github.com/escapist001/ocpp-monitor" target="_blank" rel="noopener">Source code and setup <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M6 6h8v8"/></svg></a>
               </div>
             </div>
           </article>
           <article class="project">
-            <img class="project-image" src="media/planner-icon.webp" alt="" width="384" height="384" decoding="async" loading="lazy">
+            <img class="project-image" src="media/planner-icon.webp?v=2" alt="" width="384" height="384" decoding="async" loading="lazy">
             <div class="project-body">
               <h3>Telegram Planner</h3>
               <p>The bot understands Russian phrases such as «каждый вторник» (“every Tuesday”), schedules recurring tasks, and sends reminders.</p>
               <p class="project-detail">Added an HTTP API and automated tests for date parsing and scheduling.</p>
               <p class="project-stack">JavaScript · Cloudflare Workers · D1 · Vitest</p>
               <div class="project-links">
+                <a href="cases/planner-en.html">How it works<svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9h10m-4-4 4 4-4 4"/></svg></a>
                 <a href="https://escapist001.github.io/tg-planner/" target="_blank" rel="noopener">Try the demo <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M6 6h8v8"/></svg></a>
                 <a href="https://github.com/escapist001/tg-planner" target="_blank" rel="noopener">Planner source code <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M6 6h8v8"/></svg></a>
               </div>
             </div>
           </article>
           <article class="project">
-            <img class="project-image" src="media/radar-icon.webp" alt="" width="384" height="384" decoding="async" loading="lazy">
+            <img class="project-image" src="media/radar-icon.webp?v=2" alt="" width="384" height="384" decoding="async" loading="lazy">
             <div class="project-body">
               <h3>Procurement Radar</h3>
               <p>Collected <strong>10,022</strong> tenders from Russia’s public procurement register. Calculated price reductions from published award records and made them comparable across regions in the dashboard.</p>
               <p class="project-stack">Python · BeautifulSoup · React · TypeScript · d3</p>
               <div class="project-links">
+                <a href="cases/radar-en.html">How it works<svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9h10m-4-4 4 4-4 4"/></svg></a>
                 <a href="https://escapist001.github.io/edu-procurement/" target="_blank" rel="noopener">Open dashboard <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M6 6h8v8"/></svg></a>
                 <a href="https://github.com/escapist001/edu-procurement" target="_blank" rel="noopener">Radar source code <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M6 6h8v8"/></svg></a>
               </div>

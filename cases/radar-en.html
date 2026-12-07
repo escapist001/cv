@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A dashboard for educational equipment suppliers to compare regional demand, typical lot prices and seasonality.">
+  <title>Public procurement radar | Danila Mazov</title>
+  <link rel="alternate" hreflang="ru" href="radar.html">
+  <link rel="alternate" hreflang="en" href="radar-en.html">
+  <script src="../pandarin/theme.js"></script>
+  <link rel="stylesheet" href="../media/fonts/fonts.css">
+  <link rel="stylesheet" href="case.css?v=2">
+  <script defer src="case.js"></script>
+  <link rel="icon" href="../media/cut-icon.png" type="image/png">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="case-header">
+    <nav class="wrap" aria-label="Case navigation">
+      <a href="../en.html#projects"><span aria-hidden="true">←</span>Back to projects</a>
+      <a href="radar.html" lang="ru" hreflang="ru">Русский</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="stack" lang="en">Python · React · TypeScript · D3</p>
+        <h1>Public procurement radar</h1>
+        <p class="lead">A dashboard for educational equipment suppliers to compare regional demand, typical lot prices and seasonality.</p>
+        <p class="intro">I joined public procurement notices, bidding records and contracts by procurement ID, then built a map and reports from the resulting dataset.</p>
+        <a class="hero-action" href="#example">Filter the sample lots<span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-art">
+        <img src="art/radar.webp" width="1920" height="1080" loading="eager" decoding="async" alt="A three-dimensional radar with marked sample points.">
+      </figure>
+    </div>
+    <section class="example" id="example" aria-labelledby="example-title" data-interaction="radar">
+      <div class="example-copy">
+        <h2 id="example-title">How filters change the sample</h2>
+        <p>This walkthrough uses six fictional lots. Choose a region and a procurement law. The count and total starting price update for the lots that meet both conditions.</p>
+      </div>
+      <div class="radar">
+        <form class="radar-controls" hidden>
+          <label>Region
+            <select name="region">
+              <option value="">All regions</option>
+              <option value="moscow">Moscow</option>
+              <option value="tatarstan">Tatarstan</option>
+              <option value="perm">Perm Krai</option>
+            </select>
+          </label>
+          <label>Procurement law
+            <select name="law">
+              <option value="">All laws</option>
+              <option value="44">44-FZ</option>
+              <option value="223">223-FZ</option>
+            </select>
+          </label>
+        </form>
+        <div class="radar-body">
+          <div class="radar-disc" aria-hidden="true">
+            <div class="radar-sweep"></div>
+            <i data-mark="moscow-1" style="--x: 32%; --y: 25%"></i>
+            <i data-mark="moscow-2" style="--x: 43%; --y: 40%"></i>
+            <i data-mark="moscow-3" style="--x: 27%; --y: 51%"></i>
+            <i data-mark="tatarstan-1" style="--x: 64%; --y: 38%"></i>
+            <i data-mark="tatarstan-2" style="--x: 70%; --y: 54%"></i>
+            <i data-mark="perm-1" style="--x: 48%; --y: 72%"></i>
+          </div>
+          <div class="radar-result">
+            <dl class="radar-metrics">
+              <div><dt>Lots</dt><dd data-count>6</dd></div>
+              <div><dt>Total starting price</dt><dd data-total>₽1,560,000</dd></div>
+            </dl>
+            <p class="radar-lot-detail" data-lot-details hidden>
+              <span data-lot-title>Choose a lot to see its share</span>
+              <span data-lot-contribution hidden><strong data-lot-share></strong> of the filtered total</span>
+            </p>
+            <ul class="radar-lots" aria-label="Lots in the sample">
+              <li data-lot="moscow-1" data-region="moscow" data-law="44" data-price="420000"><span>Moscow<small>44-FZ</small></span><strong>420,000 ₽</strong></li>
+              <li data-lot="moscow-2" data-region="moscow" data-law="44" data-price="180000"><span>Moscow<small>44-FZ</small></span><strong>180,000 ₽</strong></li>
+              <li data-lot="moscow-3" data-region="moscow" data-law="223" data-price="260000"><span>Moscow<small>223-FZ</small></span><strong>260,000 ₽</strong></li>
+              <li data-lot="tatarstan-1" data-region="tatarstan" data-law="44" data-price="320000"><span>Tatarstan<small>44-FZ</small></span><strong>320,000 ₽</strong></li>
+              <li data-lot="tatarstan-2" data-region="tatarstan" data-law="223" data-price="150000"><span>Tatarstan<small>223-FZ</small></span><strong>150,000 ₽</strong></li>
+              <li data-lot="perm-1" data-region="perm" data-law="44" data-price="230000"><span>Perm Krai<small>44-FZ</small></span><strong>230,000 ₽</strong></li>
+            </ul>
+            <p class="empty" data-empty hidden>No sample lots match these filters.</p>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" role="status" aria-atomic="true"></p>
+    </section>
+    <section class="project-links" aria-label="Demo and source code">
+      <p>The dashboard filters a saved snapshot of Russia’s public procurement data. It measures the drop from the starting price to the winning bid where that bid is known.</p>
+      <div>
+        <a href="https://escapist001.github.io/edu-procurement/">Open the working dashboard<span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/escapist001/edu-procurement">Source code and data notes<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../en.html#projects">Back to projects</a>
+    <span>Danila Mazov</span>
+  </div></footer>
+</body>
+</html>

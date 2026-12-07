@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The server receives charger telemetry. A dashboard shows which stations are online and how much power they are drawing.">
+  <title>EV charging station monitor | Danila Mazov</title>
+  <link rel="alternate" hreflang="ru" href="ocpp.html">
+  <link rel="alternate" hreflang="en" href="ocpp-en.html">
+  <script src="../pandarin/theme.js"></script>
+  <link rel="stylesheet" href="../media/fonts/fonts.css">
+  <link rel="stylesheet" href="case.css?v=2">
+  <script defer src="case.js"></script>
+  <link rel="icon" href="../media/cut-icon.png" type="image/png">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="case-header">
+    <nav class="wrap" aria-label="Case navigation">
+      <a href="../en.html#projects"><span aria-hidden="true">←</span>Back to projects</a>
+      <a href="ocpp.html" lang="ru" hreflang="ru">Русский</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="stack" lang="en">OCPP 1.6 · FastAPI · WebSocket</p>
+        <h1>EV charging station monitor</h1>
+        <p class="lead">The server receives charger telemetry. A dashboard shows which stations are online and how much power they are drawing.</p>
+        <p class="intro">I built the server, station registry and simulator to test the whole path from connector to dashboard.</p>
+        <a class="hero-action" href="#example">Trace the signal<span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-art">
+        <img src="art/ocpp.webp" width="1920" height="1080" loading="eager" decoding="async" alt="A three-dimensional model of the link between a charging station and a server.">
+      </figure>
+    </div>
+    <section class="example" id="example" aria-labelledby="example-title" data-interaction="ocpp">
+      <div class="example-copy">
+        <h2 id="example-title">One connector, five events</h2>
+        <p>A fixed walkthrough for station CP_01. Step through the OCPP messages and see how a connection change affects the dashboard.</p>
+      </div>
+      <div class="replay">
+        <div class="transport" data-state="boot" aria-hidden="true">
+          <div class="transport-end"><span class="transport-terminal"></span><span>CP_01</span></div>
+          <div class="transport-link"><div class="transport-packet"></div></div>
+          <div class="transport-end"><span class="transport-terminal"></span><span>Server</span></div>
+        </div>
+        <div class="replay-controls" data-controls hidden>
+          <button type="button" class="control control-primary" data-play
+                  data-play-label="Play" data-pause-label="Pause" data-resume-label="Resume" data-replay-label="Replay">Play</button>
+          <button type="button" class="control" data-back>Back</button>
+          <button type="button" class="control" data-next data-advance="Next" data-restart="Start over">Next</button>
+        </div>
+        <ol class="event-log" aria-label="Event log">
+          <li data-event="boot" data-state="boot" data-at="0">
+            <span class="event-clock">00:00</span>
+            <div class="event-data">
+              <code>BootNotification</code>
+              <h3>Station connected</h3>
+              <p>The simulator opens a WebSocket connection and reports the station model and vendor.</p>
+            </div>
+          </li>
+          <li data-event="ready" data-state="ready" data-at="1">
+            <span class="event-clock">00:01</span>
+            <div class="event-data">
+              <code>StatusNotification · Available</code>
+              <h3>Connector available</h3>
+              <p>The station reports that a vehicle can plug into the connector.</p>
+            </div>
+          </li>
+          <li data-event="charging" data-state="charging" data-at="4">
+            <span class="event-clock">00:04</span>
+            <div class="event-data">
+              <code>StatusNotification · Charging</code>
+              <h3>Charging started</h3>
+              <p>The connector changes to Charging. Power readings can now follow.</p>
+            </div>
+          </li>
+          <li data-event="meter" data-state="meter" data-at="6">
+            <span class="event-clock">00:06</span>
+            <div class="event-data">
+              <code>MeterValues · 11 000 W</code>
+              <h3>11 kW on the dashboard</h3>
+              <p>The station reports 11,000 W. The dashboard displays the reading in kilowatts.</p>
+            </div>
+          </li>
+          <li data-event="offline" data-state="offline" data-at="8">
+            <span class="event-clock">00:08</span>
+            <div class="event-data">
+              <code>WebSocket · closed</code>
+              <h3>Station offline</h3>
+              <p>The connection closes. The registry marks the station offline and its power reading drops out of the total.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <p class="sr-only" role="status" aria-atomic="true"></p>
+    </section>
+    <section class="project-links" aria-label="Demo and source code">
+      <p>The browser demo generates a stream of synthetic readings for several stations. The local setup in the repository runs an OCPP server and sends it messages over WebSocket.</p>
+      <div>
+        <a href="https://escapist001.github.io/ocpp-monitor/">Open the dashboard demo<span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/escapist001/ocpp-monitor">Source code and local setup<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../en.html#projects">Back to projects</a>
+    <span>Danila Mazov</span>
+  </div></footer>
+</body>
+</html>

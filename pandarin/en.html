@@ -3,61 +3,152 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Chinese learning app with listening exercises, handwriting practice, and spaced repetition. Repetition works on two timescales. During a lesson, the app can change the exercise queue. Between lessons, each word has its own review date.">
-  <title>Pandarin — How a lesson works | Danila Mazov</title>
-  <link rel="alternate" hreflang="ru" href="index.html">
+  <meta name="description" content="Try a short Mandarin lesson and see how your answer changes the exercise queue and the next review.">
+  <title>Pandarin — interactive mini lesson | Danila Mazov</title>
   <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="alternate" hreflang="ru" href="index.html">
+  <link rel="icon" href="../media/cut-icon.png" type="image/png">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="../media/fonts/fonts.css">
+  <link rel="stylesheet" href="case.css?v=4">
+  <script type="module" src="lesson.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <nav class="wrap" aria-label="Case study navigation">
-      <a href="../en.html#projects"><span class="back-arrow" aria-hidden="true">←</span>Back to CV</a>
+  <header class="case-header">
+    <nav class="wrap" aria-label="Case navigation">
+      <a href="../en.html#projects"><span aria-hidden="true">←</span> Back to CV</a>
       <a href="index.html" lang="ru" hreflang="ru">Русский</a>
     </nav>
   </header>
   <main class="wrap" id="main" tabindex="-1">
-    <div class="hero">
-      <div class="hero-copy">
-        <h1>Pandarin</h1>
-        <p class="lead">A Chinese learning app with listening exercises, handwriting practice, and spaced repetition.</p>
-        <p class="intro">I separated lesson planning from answer handling. When a learner misses a question, the app can offer an easier version while preserving the result of the first attempt.</p>
-        <a class="button" href="#answer">Follow an answer<span aria-hidden="true">↓</span></a>
-      </div>
-      <figure class="hero-shot">
-        <img class="shot" src="media/writing.webp" width="800" height="1296" alt="The handwriting screen shows 你 with a stroke highlighted and controls to watch or practise drawing it.">
-        <figcaption>Handwriting practice. Learners can watch the stroke order and then draw the character themselves.</figcaption>
-      </figure>
-    </div>
-    <section aria-labelledby="flow-title">
-      <h2 id="flow-title">From vocabulary to the next review</h2>
-      <p class="section-intro">Repetition works on two timescales. During a lesson, the app can change the exercise queue. Between lessons, each word has its own review date.</p>
-      <ol class="flow" aria-label="Modules in processing order">
-        <li><span class="tech" lang="en">content</span><h3>Lesson vocabulary</h3><p>A lesson ID selects its words and examples. Each subsequent exercise refers to a word by its stable ID.</p></li>
-        <li><span class="tech" lang="en">lessonFlow</span><h3>Exercise plan</h3><p>The planner groups words and mixes introductions with questions. Each question carries a flag that determines whether its answer affects the review schedule.</p></li>
-        <li><span class="tech" lang="en">flowRunner</span><h3>Lesson queue</h3><p>The runner removes the current question. After a mistake, it inserts an easier version after the next two steps, or at the end if fewer steps remain.</p></li>
-        <li><span class="tech" lang="en">SRS</span><h3>Review schedule</h3><p>The screen sends only graded answers to the spaced repetition system. A card’s level determines which day the word comes up for review.</p></li>
-      </ol>
-    </section>
-    <section class="example" id="answer" aria-labelledby="example-title">
-      <figure>
-        <img class="shot" src="media/listening.webp" width="800" height="1296" loading="lazy" alt="A listening exercise with a prompt, an audio playback button, and answer choices in Russian.">
-        <figcaption>Listening practice. The learner plays a word and selects its meaning.</figcaption>
-      </figure>
+    <header class="case-hero">
       <div>
-        <h2 id="example-title">What happens after an answer?</h2>
-        <p class="section-intro">In this illustrative scenario, card A starts at review level two. Select an outcome to see what changes after a graded question.</p>
-        <div class="cases">
-          <details name="outcome" open><summary>Incorrect answer</summary><p>Card A returns to level one and is due tomorrow. An easier question with two options appears later in the same lesson. This practice question helps reinforce the word and leaves the scheduled review date intact.</p></details>
-          <details name="outcome"><summary>Correct answer</summary><p>Card A advances to level three. Its next review is due in three days. The current question ends and the learner moves on to the next exercise.</p></details>
+        <h1>Pandarin</h1>
+        <p class="case-lead">Try a mini Mandarin lesson</p>
+        <p class="case-intro">Translate a word, recognize it by ear, and write a character. Follow how Pandarin changes the exercise queue and schedules your next review.</p>
+        <a class="button button-main" href="#answer">Open the mini lesson<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v11m-4-4 4 4 4-4"/></svg></a>
+      </div>
+      <img class="case-art" src="media/queue-art.webp" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+    </header>
+
+    <section class="lesson" id="answer" aria-labelledby="example-title">
+      <header class="section-header">
+        <h2 id="example-title">Mini lesson</h2>
+        <p>Demo with words from the course</p>
+      </header>
+      <p class="lesson-fallback" data-lesson-fallback>The first answer sets the review date. After a mistake, 你 returns after two exercises in a question with two choices. The interactive lesson requires JavaScript.</p>
+      <div class="lesson-layout" data-lesson hidden>
+        <div class="lesson-panel">
+          <div class="lesson-toolbar">
+            <span data-progress></span>
+            <button type="button" class="text-button" data-reset hidden>Start over</button>
+          </div>
+          <div class="task">
+            <section data-task="meaning" aria-labelledby="meaning-title">
+              <h3 id="meaning-title" tabindex="-1">What does this character mean?</h3>
+              <p class="character" lang="zh-Hans">你</p>
+              <div class="answers">
+                <button type="button" class="answer" data-choice="me">I</button>
+                <button type="button" class="answer" data-choice="you">You</button>
+                <button type="button" class="answer" data-choice="he">He</button>
+              </div>
+            </section>
+            <section data-task="listen" aria-labelledby="listen-title" hidden>
+              <h3 id="listen-title" tabindex="-1">Which word did you hear?</h3>
+              <div class="listening">
+                <button type="button" class="button button-audio" data-play aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Zm13 0a4 4 0 0 1 0 6m2.8-8.8a8 8 0 0 1 0 11.6"/></svg>Listen to the word</button>
+                <audio data-audio src="media/xiexie.mp3" preload="none"></audio>
+                <details class="sound-hint"><summary>Show pinyin</summary><p lang="zh-Latn-pinyin">xièxie</p></details>
+                <p class="sound-error" data-audio-error role="status" hidden>The recording couldn’t load. Open the pinyin hint below the button.</p>
+              </div>
+              <div class="answers">
+                <button type="button" class="answer" data-choice="hello">Hello</button>
+                <button type="button" class="answer" data-choice="bye">Goodbye</button>
+                <button type="button" class="answer" data-choice="thanks">Thank you</button>
+              </div>
+            </section>
+            <section data-task="write" aria-labelledby="write-title" hidden>
+              <h3 id="write-title" tabindex="-1">Write 人</h3>
+              <p class="task-note">Trace the two dashed guides in order. Start at the marked dot.</p>
+              <div class="writing">
+                <svg class="writing-board" data-writing viewBox="0 0 220 220" aria-hidden="true">
+                  <path class="writing-grid" d="M110 0v220M0 110h220M0 0l220 220M220 0 0 220"/>
+                  <path class="writing-guide" data-guide="0"/>
+                  <path class="writing-guide" data-guide="1"/>
+                  <circle class="writing-dot" data-dot r="4.25"/>
+                  <polyline class="writing-ink" data-line points=""/>
+                </svg>
+                <fieldset class="directions" data-directions>
+                  <legend>Choose a direction</legend>
+                  <button type="button" class="answer" data-stroke="left">Down and left</button>
+                  <button type="button" class="answer" data-stroke="right">Down and right</button>
+                </fieldset>
+              </div>
+            </section>
+            <section data-task="retry" aria-labelledby="retry-title" hidden>
+              <h3 id="retry-title" tabindex="-1">What does 你 mean?</h3>
+              <p class="character" lang="zh-Hans">你</p>
+              <div class="answers">
+                <button type="button" class="answer" data-choice="me">I</button>
+                <button type="button" class="answer" data-choice="you">You</button>
+              </div>
+            </section>
+            <section data-task="end" aria-labelledby="done-title" hidden>
+              <h3 id="done-title" tabindex="-1">Lesson complete</h3>
+              <p class="summary" data-summary></p>
+            </section>
+          </div>
+          <footer class="task-footer">
+            <p class="feedback" data-feedback role="status" aria-atomic="true"></p>
+            <button type="button" class="button button-main" data-next hidden><span data-next-label>Continue</span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></button>
+            <button type="button" class="button button-main" data-restart hidden>Try again<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></button>
+          </footer>
         </div>
+        <aside class="lesson-aside" aria-labelledby="queue-title">
+          <h3 id="queue-title">Exercise queue</h3>
+          <ol class="queue" data-queue role="list">
+            <li data-queue-item="meaning"><span></span></li>
+            <li data-queue-item="listen"><span></span></li>
+            <li data-queue-item="write"><span></span></li>
+            <li data-queue-item="retry" hidden><span></span></li>
+          </ol>
+          <div class="review">
+            <h3>Review for 你</h3>
+            <dl><dt>Next review</dt><dd data-review></dd></dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="explanation" aria-labelledby="logic-title">
+      <header>
+        <h2 id="logic-title">Why the queue changes</h2>
+        <p>The lesson plan and the review schedule are updated separately.</p>
+      </header>
+      <dl>
+          <div><dt>First attempt</dt><dd>A correct answer moves 你 up a level. In this example it returns in three days. A mistake schedules it for tomorrow.</dd></div>
+          <div><dt>Easier retry</dt><dd>After a mistake, 你 returns after the next two exercises. A correct answer completes the practice. The review date still comes from the first answer.</dd></div>
+      </dl>
+    </section>
+
+    <section class="app-screens" aria-labelledby="real-title">
+      <header class="section-header">
+        <h2 id="real-title">Inside the app</h2>
+        <p>Two screens from one lesson.</p>
+      </header>
+      <div class="screen-pair">
+        <figure>
+          <a href="media/listening.webp"><img src="media/listening.webp" width="800" height="1296" loading="lazy" decoding="async" alt="Listening prompt and answer options in the Pandarin app."></a>
+          <figcaption>Listening practice</figcaption>
+        </figure>
+        <figure>
+          <a href="media/writing.webp"><img src="media/writing.webp" width="800" height="1296" loading="lazy" decoding="async" alt="The Pandarin app shows the stroke order for 你."></a>
+          <figcaption>Stroke order</figcaption>
+        </figure>
       </div>
     </section>
   </main>
-  <footer><div class="wrap">
-    <a href="../en.html#projects">Back to projects</a><span>Screenshots from the app. The product’s source code is private.</span>
-  </div></footer>
+  <footer class="case-footer"><div class="wrap"><a href="../en.html#projects">Back to projects</a><span>© 2026 Danila Mazov</span></div></footer>
 </body>
 </html>

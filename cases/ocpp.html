@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Сервер принимает телеметрию зарядных станций. Дашборд показывает, какие из них на связи и с какой мощностью идёт зарядка.">
+  <title>Мониторинг зарядных станций | Данила Мазов</title>
+  <link rel="alternate" hreflang="ru" href="ocpp.html">
+  <link rel="alternate" hreflang="en" href="ocpp-en.html">
+  <script src="../pandarin/theme.js"></script>
+  <link rel="stylesheet" href="../media/fonts/fonts.css">
+  <link rel="stylesheet" href="case.css?v=2">
+  <script defer src="case.js"></script>
+  <link rel="icon" href="../media/cut-icon.png" type="image/png">
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="case-header">
+    <nav class="wrap" aria-label="Навигация по кейсу">
+      <a href="../index.html#projects"><span aria-hidden="true">←</span>К проектам</a>
+      <a href="ocpp-en.html" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="stack" lang="en">OCPP 1.6 · FastAPI · WebSocket</p>
+        <h1>Мониторинг зарядных станций</h1>
+        <p class="lead">Сервер принимает телеметрию зарядных станций. Дашборд показывает, какие из них на связи и с какой мощностью идёт зарядка.</p>
+        <p class="intro">Я написал сервер, реестр станций и симулятор, чтобы проверять весь путь сигнала от коннектора до экрана.</p>
+        <a class="hero-action" href="#example">Проследить сигнал<span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-art">
+        <img src="art/ocpp.webp" width="1920" height="1080" loading="eager" decoding="async" alt="Объёмная схема связи зарядной станции с сервером.">
+      </figure>
+    </div>
+    <section class="example" id="example" aria-labelledby="example-title" data-interaction="ocpp">
+      <div class="example-copy">
+        <h2 id="example-title">Один коннектор, пять событий</h2>
+        <p>Учебная последовательность для станции CP_01. Шаг за шагом видно, как сообщения OCPP и состояние соединения меняют данные дашборда.</p>
+      </div>
+      <div class="replay">
+        <div class="transport" data-state="boot" aria-hidden="true">
+          <div class="transport-end"><span class="transport-terminal"></span><span>CP_01</span></div>
+          <div class="transport-link"><div class="transport-packet"></div></div>
+          <div class="transport-end"><span class="transport-terminal"></span><span>Сервер</span></div>
+        </div>
+        <div class="replay-controls" data-controls hidden>
+          <button type="button" class="control control-primary" data-play
+                  data-play-label="Проиграть" data-pause-label="Пауза" data-resume-label="Продолжить" data-replay-label="Проиграть заново">Проиграть</button>
+          <button type="button" class="control" data-back>Назад</button>
+          <button type="button" class="control" data-next data-advance="Дальше" data-restart="С начала">Дальше</button>
+        </div>
+        <ol class="event-log" aria-label="Журнал событий">
+          <li data-event="boot" data-state="boot" data-at="0">
+            <span class="event-clock">00:00</span>
+            <div class="event-data">
+              <code>BootNotification</code>
+              <h3>Станция на связи</h3>
+              <p>Симулятор открывает WebSocket-соединение и сообщает серверу модель станции и производителя.</p>
+            </div>
+          </li>
+          <li data-event="ready" data-state="ready" data-at="1">
+            <span class="event-clock">00:01</span>
+            <div class="event-data">
+              <code>StatusNotification · Available</code>
+              <h3>Коннектор свободен</h3>
+              <p>Станция сообщает, что к коннектору можно подключить автомобиль.</p>
+            </div>
+          </li>
+          <li data-event="charging" data-state="charging" data-at="4">
+            <span class="event-clock">00:04</span>
+            <div class="event-data">
+              <code>StatusNotification · Charging</code>
+              <h3>Зарядка началась</h3>
+              <p>Состояние коннектора меняется на «Заряжается». Теперь можно ожидать показания мощности.</p>
+            </div>
+          </li>
+          <li data-event="meter" data-state="meter" data-at="6">
+            <span class="event-clock">00:06</span>
+            <div class="event-data">
+              <code>MeterValues · 11 000 W</code>
+              <h3>На дашборде 11 кВт</h3>
+              <p>Станция присылает 11 000 Вт. Дашборд показывает значение в киловаттах.</p>
+            </div>
+          </li>
+          <li data-event="offline" data-state="offline" data-at="8">
+            <span class="event-clock">00:08</span>
+            <div class="event-data">
+              <code>WebSocket · closed</code>
+              <h3>Станция офлайн</h3>
+              <p>Соединение закрывается. Реестр помечает станцию как офлайн, и её мощность больше не входит в итог.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <p class="sr-only" role="status" aria-atomic="true"></p>
+    </section>
+    <section class="project-links" aria-label="Демо и исходный код">
+      <p>Браузерное демо обновляет синтетические показания нескольких станций. Локальный стенд из репозитория запускает OCPP-сервер и отправляет ему сообщения через WebSocket.</p>
+      <div>
+        <a href="https://escapist001.github.io/ocpp-monitor/">Открыть демо дашборда<span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/escapist001/ocpp-monitor">Код и локальный запуск<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../index.html#projects">Вернуться к проектам</a>
+    <span>Данила Мазов</span>
+  </div></footer>
+</body>
+</html>

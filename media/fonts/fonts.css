@@ -1,0 +1,18 @@
+@font-face {
+  font-family: "Brygada 1918";
+  src: url("brygada-1918.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Golos Text";
+  src: url("golos-text.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --display: "Brygada 1918", Georgia, serif;
+  --body: "Golos Text", system-ui, sans-serif;
+}

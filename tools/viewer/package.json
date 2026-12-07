@@ -1,0 +1,13 @@
+{
+  "name": "cv-cut-artwork",
+  "private": true,
+  "scripts": {
+    "build": "esbuild cut-viewer.mjs --bundle --format=esm --minify --legal-comments=linked --outfile=../../media/cut/viewer.js"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

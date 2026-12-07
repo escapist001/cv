@@ -140,7 +140,7 @@
     }
 
     surface.addEventListener('pointermove', event => {
-      if (!motion.matches || event.pointerType !== 'mouse') return;
+      if (!motion.matches || surface.dataset.cutMode || event.pointerType !== 'mouse') return;
       const rect = surface.getBoundingClientRect();
       aim((.5 - (event.clientY - rect.top) / rect.height) * 10, ((event.clientX - rect.left) / rect.width - .5) * 12);
     }, { passive: true });
