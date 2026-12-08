@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Сверка инструкции и комплекта. Две ведомости, три проверки и интерактивная 3D-модель светового стола.">
+  <title>Штрихпара | Данила Мазов</title>
+  <link rel="alternate" hreflang="ru" href="shtrikhpara.html">
+  <link rel="alternate" hreflang="en" href="shtrikhpara-en.html">
+  <script src="../pandarin/theme.js"></script>
+  <link rel="stylesheet" href="../media/fonts/fonts.css">
+  <link rel="stylesheet" href="case.css?v=3">
+  <link rel="stylesheet" href="shtrikhpara.css">
+  <script type="module" src="shtrikhpara.js"></script>
+  <link rel="icon" href="../media/cut-icon.png" type="image/png">
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="case-header">
+    <nav class="wrap" aria-label="Навигация по кейсу">
+      <a href="../index.html#projects"><span aria-hidden="true">←</span>К проектам</a>
+      <a href="shtrikhpara-en.html" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="stack" lang="en">Go · WebAssembly · Vue · Three.js</p>
+        <h1>Штрихпара</h1>
+        <p class="lead">Комплект изменился. Какие места в инструкции нужно обновить?</p>
+        <p class="intro">Я сделал инструмент, который сравнивает две ведомости и показывает редактору затронутые шаги, фотографии и количества.</p>
+        <a class="hero-action" href="#example">Разобрать проверку<span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="revision-model" id="model" data-scene tabindex="-1">
+        <div class="revision-viewport">
+          <img src="shtrikhpara/r3.webp" width="1280" height="840" alt="Световой стол R3 со стойками высотой 20 мм" data-poster="before" decoding="async" fetchpriority="high">
+          <img src="shtrikhpara/r4.webp" width="1280" height="840" alt="Световой стол R4 со стойками высотой 25 мм" data-poster="after" decoding="async" fetchpriority="low" hidden>
+          <canvas hidden tabindex="0" role="group" aria-label="3D-модель светового стола. Стрелки поворачивают модель, Home возвращает исходный ракурс."></canvas>
+          <span class="revision-model-id">Световой стол</span>
+        </div>
+        <figcaption class="revision-caption">
+          <div class="revision-toolbar" data-controls hidden>
+            <div class="revision-options" role="group" aria-label="Версия комплекта">
+              <button class="control" type="button" data-version="before" aria-pressed="true">R3 · было</button>
+              <button class="control" type="button" data-version="after" aria-pressed="false">R4 · стало</button>
+            </div>
+            <button type="button" class="control" data-open data-loading="Загружаем 3D…" data-retry="Загрузить 3D повторно">Открыть 3D</button>
+            <div class="revision-options" data-live hidden>
+              <button type="button" class="control" data-explode data-assemble="Собрать" aria-pressed="false">Разнести детали</button>
+              <button type="button" class="control" data-reset-view>Исходный ракурс</button>
+            </div>
+          </div>
+          <div class="revision-readout">
+            <div class="revision-options" data-parts hidden role="group" aria-label="Деталь на модели">
+              <button type="button" class="control" data-part="stand" data-before="Стойки · 20 мм" data-after="Стойки · 25 мм" aria-pressed="true">Стойки</button>
+              <button type="button" class="control" data-part="screws" data-before="Крепёж · 4 шт." data-after="Крепёж · 6 шт." aria-pressed="false">Крепёж</button>
+              <button type="button" class="control" data-part="board" data-before="Плата · без изменений" data-after="Плата · без изменений" aria-pressed="false">Плата</button>
+            </div>
+            <p data-measurement aria-live="polite">Стойки · 20 мм</p>
+          </div>
+          <p data-scene-status role="status" data-ready="Перетащите модель, чтобы повернуть её." data-fallback="3D недоступно. Кадры R3 и R4 можно сравнить.">Архивные кадры сняты с одного ракурса.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <section class="example" id="example" aria-labelledby="example-title" data-review>
+      <div class="example-copy">
+        <h2 id="example-title">Как это работает</h2>
+        <p>В световом столе сменили четыре стойки с 20 на 25 мм и добавили два винта. Проследите путь от изменения в ведомости до манифеста выпуска.</p>
+      </div>
+      <div class="revision-review">
+        <div class="revision-options revision-steps" data-steps hidden role="group" aria-label="Как это работает">
+          <button type="button" class="control" data-review-choice="0" aria-controls="review-0" aria-pressed="true">Ведомость</button>
+          <button type="button" class="control" data-review-choice="1" aria-controls="review-1" aria-pressed="false">Инструкция</button>
+          <button type="button" class="control" data-review-choice="2" aria-controls="review-2" aria-pressed="false">Манифест</button>
+        </div>
+        <article class="revision-sheet" id="review-0" data-review-sheet>
+          <h3>Что изменилось в комплекте</h3>
+          <p>Go сопоставляет строки двух CSV по артикулу. Замена ST-20 → ST-25 указана в разметке комплекта.</p>
+          <table class="revision-bom">
+            <thead><tr><th scope="col">Артикул</th><th scope="col">R3, шт.</th><th scope="col">R4, шт.</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>ST-20</code> <span>Стойка 20 мм</span></th><td>4</td><td class="revision-changed">0</td></tr>
+              <tr><th scope="row"><code>ST-25</code> <span>Стойка 25 мм</span></th><td>0</td><td class="revision-changed">4</td></tr>
+              <tr><th scope="row"><code>SCR-M3</code> <span>Винт крепления</span></th><td>4</td><td class="revision-changed">6</td></tr>
+              <tr><th scope="row"><code>CTRL-01</code> <span>Плата контроллера</span></th><td>1</td><td>1</td></tr>
+            </tbody>
+          </table>
+          <a class="revision-resource" href="#model" data-show-after hidden>Показать R4 на модели<span aria-hidden="true">↑</span></a>
+        </article>
+        <article class="revision-sheet" id="review-1" data-review-sheet>
+          <h3>Три места для сверки</h3>
+          <ol class="revision-checklist">
+            <li><span>С. 06 · шаг 04</span><strong>Артикул</strong><p>В шаге сборки ST-20 нужно заменить на ST-25.</p></li>
+            <li><span>С. 06 · фото 04-Б</span><strong>Фотография</strong><p>Редактор сравнивает кадры и подтверждает снимок со стойками 25 мм.</p></li>
+            <li><span>С. 08 · шаг 06</span><strong>Количество</strong><p>Для SCR-M3 в инструкции нужно указать 6 винтов вместо 4.</p></li>
+          </ol>
+          <details class="revision-photos">
+            <summary>Посмотреть оба кадра</summary>
+            <div>
+              <figure><img src="shtrikhpara/r3.webp" width="1280" height="840" loading="lazy" decoding="async" alt="Световой стол R3 со стойками высотой 20 мм"><figcaption>R3 · было</figcaption></figure>
+              <figure><img src="shtrikhpara/r4.webp" width="1280" height="840" loading="lazy" decoding="async" alt="Световой стол R4 со стойками высотой 25 мм"><figcaption>R4 · стало</figcaption></figure>
+            </div>
+          </details>
+        </article>
+        <article class="revision-sheet" id="review-2" data-review-sheet>
+          <h3>Что уходит в выпуск</h3>
+          <p>После сверки остаётся ноль открытых замечаний. В манифесте есть решение по каждому месту и контрольные суммы файлов.</p>
+          <a class="revision-resource" href="shtrikhpara/release-manifest.json" download>Скачать манифест JSON<span aria-hidden="true">↓</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="revision-engineering" aria-labelledby="engineering-title">
+      <h2 id="engineering-title">Инженерные решения</h2>
+      <div>
+        <article><h3>Один движок для терминала и браузера</h3><p>CLI читает папку проекта. В браузере Vue передаёт те же входные данные Go через WebAssembly. Браузерный тест сравнивает итоговый JSON с выводом CLI байт в байт.</p></article>
+        <article><h3>Редактор сверяет кадр, Go проверяет файл</h3><p>Решение по снимку принимает человек. Go сверяет SHA-256, чтобы к решению был привязан тот файл, который редактор подтвердил.</p></article>
+      </div>
+    </section>
+    <section class="project-links" aria-label="Демо и исходный код">
+      <p>В полном демо можно пройти тур, закрыть замечания и получить собственный манифест.</p>
+      <div>
+        <a href="https://escapist001.github.io/shtrikhpara/">Открыть демо<span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/escapist001/shtrikhpara">Код на GitHub<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../index.html#projects">Вернуться к проектам</a>
+    <span>Данила Мазов</span>
+  </div></footer>
+</body>
+</html>

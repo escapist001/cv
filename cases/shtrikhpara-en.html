@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review assembly instructions against two bills of materials, with three checks and an interactive 3D model of the light table.">
+  <title>Shtrikhpara | Danila Mazov</title>
+  <link rel="alternate" hreflang="ru" href="shtrikhpara.html">
+  <link rel="alternate" hreflang="en" href="shtrikhpara-en.html">
+  <script src="../pandarin/theme.js"></script>
+  <link rel="stylesheet" href="../media/fonts/fonts.css">
+  <link rel="stylesheet" href="case.css?v=3">
+  <link rel="stylesheet" href="shtrikhpara.css">
+  <script type="module" src="shtrikhpara.js"></script>
+  <link rel="icon" href="../media/cut-icon.png" type="image/png">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="case-header">
+    <nav class="wrap" aria-label="Case study navigation">
+      <a href="../en.html#projects"><span aria-hidden="true">←</span>Back to projects</a>
+      <a href="shtrikhpara.html" lang="ru" hreflang="ru">Русский</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="stack" lang="en">Go · WebAssembly · Vue · Three.js</p>
+        <h1>Shtrikhpara</h1>
+        <p class="lead">The kit changed. Which parts of the assembly instructions need updating?</p>
+        <p class="intro">I built a tool that compares two bills of materials and points editors to affected steps, photos, and quantities.</p>
+        <a class="hero-action" href="#example">Trace the review<span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="revision-model" id="model" data-scene tabindex="-1">
+        <div class="revision-viewport">
+          <img src="shtrikhpara/r3.webp" width="1280" height="840" alt="Light table R3 with 20 mm standoffs" data-poster="before" decoding="async" fetchpriority="high">
+          <img src="shtrikhpara/r4.webp" width="1280" height="840" alt="Light table R4 with 25 mm standoffs" data-poster="after" decoding="async" fetchpriority="low" hidden>
+          <canvas hidden tabindex="0" role="group" aria-label="3D model of the light table. Use the arrow keys to rotate and Home to reset the view."></canvas>
+          <span class="revision-model-id">Light table</span>
+        </div>
+        <figcaption class="revision-caption">
+          <div class="revision-toolbar" data-controls hidden>
+            <div class="revision-options" role="group" aria-label="Kit revision">
+              <button class="control" type="button" data-version="before" aria-pressed="true">R3 · before</button>
+              <button class="control" type="button" data-version="after" aria-pressed="false">R4 · after</button>
+            </div>
+            <button type="button" class="control" data-open data-loading="Loading 3D…" data-retry="Try loading 3D again">Open 3D</button>
+            <div class="revision-options" data-live hidden>
+              <button type="button" class="control" data-explode data-assemble="Assemble" aria-pressed="false">Explode view</button>
+              <button type="button" class="control" data-reset-view>Reset view</button>
+            </div>
+          </div>
+          <div class="revision-readout">
+            <div class="revision-options" data-parts hidden role="group" aria-label="Model part">
+              <button type="button" class="control" data-part="stand" data-before="Standoffs · 20 mm" data-after="Standoffs · 25 mm" aria-pressed="true">Standoffs</button>
+              <button type="button" class="control" data-part="screws" data-before="Fasteners · 4 pcs" data-after="Fasteners · 6 pcs" aria-pressed="false">Fasteners</button>
+              <button type="button" class="control" data-part="board" data-before="Board · unchanged" data-after="Board · unchanged" aria-pressed="false">Board</button>
+            </div>
+            <p data-measurement aria-live="polite">Standoffs · 20 mm</p>
+          </div>
+          <p data-scene-status role="status" data-ready="Drag the model to rotate it." data-fallback="3D is unavailable. You can still compare the R3 and R4 images.">Both reference images use the same camera angle.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <section class="example" id="example" aria-labelledby="example-title" data-review>
+      <div class="example-copy">
+        <h2 id="example-title">How it works</h2>
+        <p>Four standoffs in the light table went from 20 to 25 mm, and two screws were added. Follow the change from the parts list to the release manifest.</p>
+      </div>
+      <div class="revision-review">
+        <div class="revision-options revision-steps" data-steps hidden role="group" aria-label="How it works">
+          <button type="button" class="control" data-review-choice="0" aria-controls="review-0" aria-pressed="true">Parts list</button>
+          <button type="button" class="control" data-review-choice="1" aria-controls="review-1" aria-pressed="false">Instructions</button>
+          <button type="button" class="control" data-review-choice="2" aria-controls="review-2" aria-pressed="false">Manifest</button>
+        </div>
+        <article class="revision-sheet" id="review-0" data-review-sheet>
+          <h3>What changed in the kit</h3>
+          <p>Go matches rows from the two CSV files by part number. The kit metadata records the ST-20 → ST-25 replacement.</p>
+          <table class="revision-bom">
+            <thead><tr><th scope="col">Part number</th><th scope="col">R3</th><th scope="col">R4</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>ST-20</code> <span>20 mm standoff</span></th><td>4</td><td class="revision-changed">0</td></tr>
+              <tr><th scope="row"><code>ST-25</code> <span>25 mm standoff</span></th><td>0</td><td class="revision-changed">4</td></tr>
+              <tr><th scope="row"><code>SCR-M3</code> <span>Mounting screw</span></th><td>4</td><td class="revision-changed">6</td></tr>
+              <tr><th scope="row"><code>CTRL-01</code> <span>Controller board</span></th><td>1</td><td>1</td></tr>
+            </tbody>
+          </table>
+          <a class="revision-resource" href="#model" data-show-after hidden>Show R4 on the model<span aria-hidden="true">↑</span></a>
+        </article>
+        <article class="revision-sheet" id="review-1" data-review-sheet>
+          <h3>Three places to check</h3>
+          <ol class="revision-checklist">
+            <li><span>P. 06 · step 04</span><strong>Part number</strong><p>Update the assembly step from ST-20 to ST-25.</p></li>
+            <li><span>P. 06 · photo 04-B</span><strong>Reference photo</strong><p>Compare the photos and confirm the one showing the 25 mm standoffs.</p></li>
+            <li><span>P. 08 · step 06</span><strong>Quantity</strong><p>Update the SCR-M3 screw count from 4 to 6.</p></li>
+          </ol>
+          <details class="revision-photos">
+            <summary>View both reference photos</summary>
+            <div>
+              <figure><img src="shtrikhpara/r3.webp" width="1280" height="840" loading="lazy" decoding="async" alt="Light table R3 with 20 mm standoffs"><figcaption>R3 · before</figcaption></figure>
+              <figure><img src="shtrikhpara/r4.webp" width="1280" height="840" loading="lazy" decoding="async" alt="Light table R4 with 25 mm standoffs"><figcaption>R4 · after</figcaption></figure>
+            </div>
+          </details>
+        </article>
+        <article class="revision-sheet" id="review-2" data-review-sheet>
+          <h3>What goes into the release</h3>
+          <p>The completed review has zero open items. The manifest records a decision for each reference along with file hashes.</p>
+          <a class="revision-resource" href="shtrikhpara/release-manifest.json" download>Download the JSON manifest<span aria-hidden="true">↓</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="revision-engineering" aria-labelledby="engineering-title">
+      <h2 id="engineering-title">Engineering decisions</h2>
+      <div>
+        <article><h3>One engine for the terminal and browser</h3><p>The CLI reads a project folder. In the browser, Vue passes the same inputs to Go through WebAssembly. A browser test compares the final JSON with CLI output byte for byte.</p></article>
+        <article><h3>Human review tied to a specific file</h3><p>The editor chooses the reference photo. Go verifies its SHA-256 so the decision points to the exact file reviewed.</p></article>
+      </div>
+    </section>
+    <section class="project-links" aria-label="Demo and source code">
+      <p>The full demo has a short tour. Complete the checks to download your own release manifest.</p>
+      <div>
+        <a href="https://escapist001.github.io/shtrikhpara/">Open the demo<span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/escapist001/shtrikhpara">Source on GitHub<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../en.html#projects">Back to projects</a>
+    <span>Danila Mazov</span>
+  </div></footer>
+</body>
+</html>

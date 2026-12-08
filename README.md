@@ -2,7 +2,7 @@
 
 Сайт резюме и портфолио на двух языках.
 
-[Резюме на русском](https://escapist001.github.io/cv/) · [English CV](https://escapist001.github.io/cv/en.html) · [Инженерный кейс «Пандарин»](https://escapist001.github.io/cv/pandarin/)
+[Резюме на русском](https://escapist001.github.io/cv/) · [English CV](https://escapist001.github.io/cv/en.html) · [Кейс «Штрихпара»](https://escapist001.github.io/cv/cases/shtrikhpara.html)
 
 ## Локальный запуск
 
@@ -27,5 +27,14 @@ npm --prefix tools/viewer run build
 ```
 
 Сборка обновляет локальный модуль `media/cut/viewer.js`. Исходник модели и студийных кадров находится в `tools/make-cut.py`. Карты нормалей и шероховатости генерирует `tools/make-cut-textures.py`. Сцены кейсов собирают `tools/make-ocpp-radar-art.py` и `tools/make-pandarin-planner-art.py`. Для отражений используется [Studio Small 09 от Sergej Majboroda](https://polyhaven.com/a/studio_small_09), CC0. Для обычного запуска используются готовые файлы.
+
+Модуль просмотра светового стола, GLB и кадры R3/R4 взяты из [версии «Штрихпары» d84aaf7](https://github.com/escapist001/shtrikhpara/tree/d84aaf793308910059e894f0d1f1bab45ac51961). Для пересборки модуля установите зависимости в обоих репозиториях и передайте путь к исходнику. Контрольные суммы кадров совпадают с манифестом, полученным командой `go run ./cmd/revision -check -decisions examples/resolved.json` в репозитории «Штрихпары».
+
+```sh
+npm --prefix tools/viewer run build:shtrikhpara -- /path/to/shtrikhpara/web/src/viewer/tableViewer.ts
+blender -b --python tools/make-shtrikhpara-icon.py -- icon.png
+```
+
+Исходник рендера иконки создаёт прозрачный PNG. Для карточки используется WebP 384 × 384. [Лицензия Three.js](media/cut/LICENSE-three.txt)
 
 GitHub Pages публикует статические файлы из корня ветки `main`.

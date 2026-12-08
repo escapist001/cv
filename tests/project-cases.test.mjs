@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
@@ -9,7 +10,6 @@ const read = (file) => readFile(new URL(file, cases), 'utf8');
 for (const [slug, repo, marker, count] of [
   ['ocpp', 'ocpp-monitor', 'data-event=', 5],
   ['radar', 'edu-procurement', 'data-lot=', 6],
-  ['planner', 'tg-planner', 'data-answer=', 3],
 ]) {
   test(`${slug}: обе версии связаны, весь учебный пример доступен в HTML`, async () => {
     for (const [lang, file, alternate, home] of [
@@ -30,6 +30,33 @@ for (const [slug, repo, marker, count] of [
   });
 }
 
+test('Штрихпара: обе версии CV ведут к кейсу, кадры и манифест соответствуют примеру', async () => {
+  for (const [front, file, alternate, heading] of [
+    ['index.html', 'shtrikhpara.html', 'shtrikhpara-en.html', 'Как это работает'],
+    ['en.html', 'shtrikhpara-en.html', 'shtrikhpara.html', 'How it works'],
+  ]) {
+    const cv = await read('../' + front);
+    const page = await read(file);
+    assert.ok(cv.includes(`href="cases/${file}"`));
+    assert.doesNotMatch(cv, /tg-planner|cases\/planner/);
+    assert.ok(page.includes(`href="../${front}#projects"`));
+    assert.ok(page.includes(`href="${alternate}"`));
+    assert.ok(page.includes(`<h2 id="example-title">${heading}</h2>`));
+    assert.equal(page.match(/data-review-sheet>/g).length, 3);
+    assert.ok(page.includes('href="https://escapist001.github.io/shtrikhpara/"'));
+    assert.ok(page.includes('href="https://github.com/escapist001/shtrikhpara"'));
+    assert.ok(page.includes('href="shtrikhpara/release-manifest.json" download'));
+  }
+  const manifest = JSON.parse(await read('shtrikhpara/release-manifest.json'));
+  assert.equal(manifest.open, 0);
+  assert.equal(manifest.checks.filter(({ state }) => state === 'resolved').length, 3);
+  const photo = manifest.checks.find(({ kind }) => kind === 'photo');
+  for (const [file, hash] of [['r3.webp', photo.previousSha256], ['r4.webp', photo.photoSha256]]) {
+    const image = await readFile(new URL(`shtrikhpara/${file}`, cases));
+    assert.equal(createHash('sha256').update(image).digest('hex'), hash);
+  }
+});
+
 test('радар применяет оба фильтра и складывает цены подходящих лотов', async () => {
   const script = await read('case.js');
   const lots = [
@@ -49,20 +76,6 @@ test('радар применяет оба фильтра и складывае�
   assert.deepEqual(evaluate('', ''), { selected: lots, total: 620000 });
   assert.deepEqual(evaluate('kazan', '44'), { selected: lots.slice(0, 2), total: 440000 });
   assert.deepEqual(evaluate('perm', '223'), { selected: [], total: 0 });
-});
-
-test('сроки планера совпадают с проверенными результатами парсера по Москве', async () => {
-  const expected = [
-    '2026-11-27T11:00:00+03:00',
-    '2026-12-01T10:00:00+03:00', '2026-12-08T10:00:00+03:00',
-    '2026-11-27T13:00:00+03:00',
-    '2026-11-30T09:00:00+03:00', '2026-12-01T09:00:00+03:00',
-  ];
-  for (const file of ['planner.html', 'planner-en.html']) {
-    const html = await read(file);
-    const dates = Array.from(html.matchAll(/datetime="([^"]+)"/g), ([, date]) => date);
-    assert.deepEqual(dates, expected);
-  }
 });
 
 function node({ dataset = {}, children = {}, groups = {}, text = '', ...extras } = {}) {
@@ -207,53 +220,4 @@ test('выбранный лот сохраняется при уточнении
   assert.equal(buttons[0].getAttribute('aria-pressed'), 'false');
   assert.equal(marks[0].classList.contains('is-selected'), false);
   assert.equal(contribution.hidden, true);
-});
-
-test('планер переносит повтор на ближайший срок, завершает разовую задачу и сбрасывает пример', async () => {
-  const date = (datetime) => node({
-    dateTime: datetime,
-    children: Object.fromEntries(['.date-leaf strong', '.date-leaf span', '.date-clock span', '.date-clock strong'].map((selector) => [selector, node()])),
-  });
-  const first = date('2026-12-01T10:00:00+03:00');
-  const once = date('2026-11-27T13:00:00+03:00');
-  const nextTime = date('2026-12-08T10:00:00+03:00');
-  const nextDue = node({ children: { time: nextTime } });
-  const answers = [
-    node({ dataset: { answer: 'weekly' }, text: 'Проверить сборку', children: { '.date-face': first, '[data-next-due]': nextDue } }),
-    node({ dataset: { answer: 'relative' }, text: 'Отправить отчёт', children: { '.date-face': once } }),
-  ];
-  const choices = answers.map(({ dataset }) => node({ dataset: { choice: dataset.answer } }));
-  const actions = node({ dataset: { advanced: 'Назначен следующий срок', completed: 'Задача выполнена' } });
-  const done = node();
-  const reset = node();
-  const result = node();
-  const status = node();
-  const root = rootFor('planner', {
-    '[data-controls]': node(), '[data-planner-actions]': actions, '[data-done]': done,
-    '[data-reset]': reset, '[data-planner-result]': result, '[role="status"]': status,
-  }, { '[data-choice]': choices, '[data-answer]': answers });
-  await start(root, { matchMedia: () => ({ matches: false }) });
-
-  done.fire('click');
-  assert.equal(first.dateTime, nextTime.dateTime);
-  assert.equal(first.querySelector('.date-leaf strong').textContent, '08');
-  assert.equal(nextDue.hidden, true);
-  assert.equal(done.getAttribute('aria-disabled'), 'true');
-  assert.match(status.textContent, /Назначен следующий срок/);
-  reset.fire('click');
-  assert.equal(first.dateTime, '2026-12-01T10:00:00+03:00');
-  assert.equal(nextDue.hidden, false);
-
-  choices[1].fire('click');
-  assert.equal(answers[0].hidden, true);
-  assert.equal(answers[1].hidden, false);
-  assert.equal(answers[1].animated, true);
-  assert.match(status.textContent, /Отправить отчёт/);
-  done.fire('click');
-  assert.equal(answers[1].classList.contains('is-completed'), true);
-  assert.equal(result.textContent, 'Задача выполнена');
-  choices[0].fire('click');
-  choices[1].fire('click');
-  assert.equal(answers[1].classList.contains('is-completed'), false);
-  assert.equal(done.getAttribute('aria-disabled'), 'false');
 });

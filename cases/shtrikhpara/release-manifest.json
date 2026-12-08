@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "project": "Световой стол",
+  "before": "R3",
+  "after": "R4",
+  "inputSha256": {
+    "project": "4e26711ea8c8f388b392456863e161b3f4b6efc34b0ec1f95ff253b0e9bc55b5",
+    "beforeCsv": "07026302a4f076b634da62868eed42610ac629aeb8f2973ab20e42a0b8b9bece",
+    "afterCsv": "d00320557b55c0d4868c906e4ea2a35876251fb8d68b229096de150b08cf6163"
+  },
+  "changes": [
+    {
+      "from": "ST-20",
+      "to": "ST-25",
+      "beforeQty": 4,
+      "afterQty": 4
+    }
+  ],
+  "bom": [
+    {
+      "part": "CTRL-01",
+      "beforeQty": 1,
+      "afterQty": 1,
+      "state": "unchanged"
+    },
+    {
+      "part": "SCR-M3",
+      "beforeQty": 4,
+      "afterQty": 6,
+      "state": "quantity"
+    },
+    {
+      "part": "ST-20",
+      "beforeQty": 4,
+      "afterQty": 0,
+      "state": "removed"
+    },
+    {
+      "part": "ST-25",
+      "beforeQty": 0,
+      "afterQty": 4,
+      "state": "added"
+    }
+  ],
+  "open": 0,
+  "checks": [
+    {
+      "id": "photo-04b",
+      "page": 6,
+      "kind": "photo",
+      "label": "Фото 04-Б",
+      "previousPart": "ST-20",
+      "currentPart": "ST-25",
+      "targetPart": "ST-25",
+      "state": "resolved",
+      "previousPhoto": "media/r3.webp",
+      "previousSha256": "d221392b0da6b8eac461fff875e4269e53160edb2bf827d38b6bbf1b0f29bcbb",
+      "photo": "media/r4.webp",
+      "photoSha256": "dba78ff7706714217ca865947c9b46365abc7fa779eb497c5612a168626bf26e"
+    },
+    {
+      "id": "qty-06",
+      "page": 8,
+      "kind": "quantity",
+      "label": "Крепёж · шаг 06",
+      "previousPart": "SCR-M3",
+      "currentPart": "SCR-M3",
+      "targetPart": "SCR-M3",
+      "previousQty": 4,
+      "currentQty": 6,
+      "targetQty": 6,
+      "state": "resolved"
+    },
+    {
+      "id": "step-04",
+      "page": 6,
+      "kind": "step",
+      "label": "Шаг 04",
+      "previousPart": "ST-20",
+      "currentPart": "ST-25",
+      "targetPart": "ST-25",
+      "state": "resolved"
+    },
+    {
+      "id": "step-05",
+      "page": 7,
+      "kind": "step",
+      "label": "Шаг 05",
+      "previousPart": "CTRL-01",
+      "currentPart": "CTRL-01",
+      "state": "unchanged"
+    }
+  ]
+}

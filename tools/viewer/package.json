@@ -2,7 +2,8 @@
   "name": "cv-cut-artwork",
   "private": true,
   "scripts": {
-    "build": "esbuild cut-viewer.mjs --bundle --format=esm --minify --legal-comments=linked --outfile=../../media/cut/viewer.js"
+    "build": "esbuild cut-viewer.mjs --bundle --format=esm --minify --legal-comments=linked --outfile=../../media/cut/viewer.js",
+    "build:shtrikhpara": "esbuild --bundle --format=esm --minify --legal-comments=linked --outfile=../../cases/shtrikhpara/viewer.js"
   },
   "dependencies": {
     "three": "0.187.0"

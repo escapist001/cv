@@ -1,0 +1,4 @@
+*.pdf binary
+*.glb binary
+cases/shtrikhpara/release-manifest.json text eol=lf
+cases/shtrikhpara/viewer.js text eol=lf -whitespace linguist-generated=true

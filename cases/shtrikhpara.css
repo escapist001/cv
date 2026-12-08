@@ -1,0 +1,93 @@
+.revision-model {
+  min-width: 0;
+  max-width: 39rem;
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  background: var(--paper);
+  overflow: clip;
+  scroll-margin-top: 1rem;
+}
+.revision-viewport {
+  position: relative;
+  aspect-ratio: 1.65;
+  border-bottom: 1px solid var(--line);
+  background: #dce2d9;
+}
+.revision-viewport img, .revision-viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.revision-viewport img { object-fit: cover; }
+.revision-viewport canvas { position: absolute; inset: 0; cursor: grab; touch-action: pan-y pinch-zoom; }
+.revision-viewport canvas:active { cursor: grabbing; }
+.revision-viewport canvas:focus-visible { outline-offset: -4px; box-shadow: inset 0 0 0 2px var(--paper); }
+.revision-model-id {
+  position: absolute;
+  inset: auto .65rem .65rem auto;
+  padding: .24rem .46rem;
+  border: 1px solid var(--line);
+  border-radius: .28rem;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: .79rem;
+  pointer-events: none;
+}
+.revision-caption { padding: .68rem .8rem; }
+.revision-toolbar, .revision-options, .revision-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+}
+.revision-toolbar { justify-content: space-between; }
+.revision-options .control { font-size: .84rem; padding-inline: .62rem; }
+.revision-options .control[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--canvas); }
+.revision-readout { justify-content: space-between; margin-block: .33rem .14rem; }
+.revision-readout p { font-size: .88rem; font-weight: 570; }
+.revision-caption [role="status"] { min-height: 1.35em; color: var(--muted); font-size: .82rem; }
+
+.revision-review > * + * { margin-top: .75rem; }
+.revision-sheet {
+  padding: clamp(.85rem, 2.4vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--paper);
+}
+.revision-sheet h3, .revision-engineering h3 {
+  font: 530 clamp(1.14rem, 2vw, 1.44rem)/1.22 var(--display);
+}
+.revision-sheet p, .revision-engineering p { margin-top: .4rem; color: var(--muted); }
+.revision-bom { width: 100%; margin-top: .9rem; border-collapse: collapse; font-size: .88rem; }
+.revision-bom th, .revision-bom td { padding: .52rem .32rem; border-bottom: 1px solid var(--line); text-align: left; }
+.revision-bom th { font-weight: 570; }
+.revision-bom th span { display: block; font-size: .79rem; font-weight: 430; color: var(--muted); }
+.revision-bom td { font-variant-numeric: tabular-nums; }
+.revision-changed { color: var(--accent); font-weight: 630; }
+.revision-resource { display: inline-flex; gap: .48rem; align-items: center; min-height: 44px; margin-top: .4rem; font-size: .91rem; font-weight: 580; }
+.revision-checklist { list-style: none; padding: 0; margin-top: .8rem; }
+.revision-checklist li { padding-block: .66rem; border-top: 1px solid var(--line); }
+.revision-checklist li > span { display: block; color: var(--muted); font-size: .78rem; }
+.revision-checklist strong { display: block; margin-top: .12rem; }
+.revision-checklist p { margin-top: .16rem; }
+.revision-photos summary {
+  display: list-item;
+  min-height: 44px;
+  padding-block: .55rem;
+  color: var(--accent);
+  font-size: .91rem;
+  cursor: pointer;
+}
+.revision-photos > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+.revision-photos img { display: block; width: 100%; height: auto; border-radius: .3rem; }
+.revision-photos figcaption { margin-top: .25rem; font-size: .78rem; color: var(--muted); }
+.revision-engineering { border-top: 1px solid var(--line); padding-block: clamp(2.2rem, 4.9vw, 4.3rem); }
+.revision-engineering > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem 2.6rem; margin-top: 1rem; }
+.revision-engineering p { max-width: 55ch; }
+@media (max-width: 600px) {
+  .revision-engineering > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .revision-toolbar, .revision-readout [data-parts], .revision-steps { display: none; }
+  .revision-sheet[hidden] { display: block !important; }
+}
