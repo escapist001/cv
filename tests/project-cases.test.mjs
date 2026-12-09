@@ -31,6 +31,9 @@ for (const [slug, repo, marker, count] of [
 }
 
 test('Штрихпара: обе версии CV ведут к кейсу, кадры и манифест соответствуют примеру', async () => {
+  const studio = 'https://escapist001.github.io/shtrikhpara/';
+  const film = studio + '#/showcase';
+  const review = studio + '#/projects/perelist/reviews?from=R1&amp;to=R2&amp;part=slot-12';
   for (const [front, file, alternate, heading] of [
     ['index.html', 'shtrikhpara.html', 'shtrikhpara-en.html', 'Как это работает'],
     ['en.html', 'shtrikhpara-en.html', 'shtrikhpara.html', 'How it works'],
@@ -38,6 +41,10 @@ test('Штрихпара: обе версии CV ведут к кейсу, ка�
     const cv = await read('../' + front);
     const page = await read(file);
     assert.ok(cv.includes(`href="cases/${file}"`));
+    for (const url of [film, review]) {
+      assert.ok(cv.includes(`href="${url}"`));
+      assert.ok(page.includes(`href="${url}"`));
+    }
     assert.doesNotMatch(cv, /tg-planner|cases\/planner/);
     assert.ok(page.includes(`href="../${front}#projects"`));
     assert.ok(page.includes(`href="${alternate}"`));
@@ -46,6 +53,7 @@ test('Штрихпара: обе версии CV ведут к кейсу, ка�
     assert.ok(page.includes('href="https://escapist001.github.io/shtrikhpara/"'));
     assert.ok(page.includes('href="https://github.com/escapist001/shtrikhpara"'));
     assert.ok(page.includes('href="shtrikhpara/release-manifest.json" download'));
+    assert.ok(page.includes('src="shtrikhpara/perelist.webp"'));
   }
   const manifest = JSON.parse(await read('shtrikhpara/release-manifest.json'));
   assert.equal(manifest.open, 0);

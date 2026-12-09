@@ -91,3 +91,40 @@
   .revision-toolbar, .revision-readout [data-parts], .revision-steps { display: none; }
   .revision-sheet[hidden] { display: block !important; }
 }
+.revision-version { font-size: .6em; white-space: nowrap; }
+.revision-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-top: 1.5rem;
+}
+.revision-hero-actions .hero-action { margin-top: 0; border: 1px solid var(--ink); }
+.revision-hero-actions .revision-alternate { background: transparent; color: var(--ink); }
+.revision-hero-actions svg, .revision-film-still svg { flex: none; }
+.revision-language { margin-top: .55rem; color: var(--muted); font-size: .87rem; }
+.revision-showcase { align-items: center; }
+.revision-film-still {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--paper);
+  text-decoration: none;
+}
+.revision-film-still:hover span { text-decoration: underline; }
+.revision-film-still img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: .6rem .6rem 0 0;
+}
+.revision-film-still span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem;
+  padding: .7rem .9rem;
+  font-size: .92rem;
+  font-weight: 590;
+}
