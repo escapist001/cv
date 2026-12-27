@@ -579,3 +579,4 @@ main:focus { outline: none; }
   .hero-art[data-cut-expanded="true"] .hero-art-frame { width: 100%; }
   .hero-art[data-cut-expanded="true"] .cut-controls { inset-block-end: -1rem; }
 }
+.project-filter{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .65rem}.project-filter[hidden],.project[hidden]{display:none}.project-filter button{background:var(--paper);color:var(--muted);border:1px solid var(--rule);border-radius:999px;font:inherit;font-size:.75rem;padding:.45rem .7rem;cursor:pointer}.project-filter button[aria-pressed=true]{background:var(--primary-surface);color:var(--primary-ink);border-color:var(--primary-surface)}.project-filter button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.project-count{font-size:.75rem;color:var(--muted);margin:0 0 1rem}@media print{.project-filter,.project-count{display:none!important}.project[hidden]{display:grid!important}}

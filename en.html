@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="styles.css?v=8">
   <script src="app.js?v=4"></script>
   <script type="module" src="artwork.js?v=7"></script>
+  <script type="module" src="project-filter.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -148,8 +149,9 @@
       </section>
       <section id="projects" aria-labelledby="projects-title">
         <h2 class="section-title" id="projects-title">Projects</h2>
+        <div class="project-filter" aria-label="Filter projects" hidden><button type="button" data-project-filter="all" aria-pressed="true">All projects</button><button type="button" data-project-filter="web" aria-pressed="false">Web applications</button><button type="button" data-project-filter="integration" aria-pressed="false">Integrations</button><button type="button" data-project-filter="data" aria-pressed="false">Analytics</button></div><p class="project-count" id="projectCount" role="status" aria-live="polite"></p>
         <div class="project-list">
-          <article class="project">
+          <article class="project" data-project-group="web">
             <img class="project-image" src="media/pandarin-icon.webp?v=2" alt="" width="384" height="384" decoding="async">
             <div class="project-body">
               <h3>Pandarin</h3>
@@ -161,7 +163,7 @@
               </div>
             </div>
           </article>
-          <article class="project">
+          <article class="project" data-project-group="integration">
             <img class="project-image" src="media/ocpp-icon.webp?v=2" alt="" width="384" height="384" decoding="async" loading="lazy">
             <div class="project-body">
               <h3>EV Charger Monitoring</h3>
@@ -175,7 +177,7 @@
               </div>
             </div>
           </article>
-          <article class="project">
+          <article class="project" data-project-group="web">
             <img class="project-image" src="media/shtrikhpara-icon.webp" alt="" width="384" height="384" decoding="async" loading="lazy">
             <div class="project-body">
               <h3>Shtrikhpara 2.0</h3>
@@ -190,7 +192,7 @@
               </div>
             </div>
           </article>
-          <article class="project">
+          <article class="project" data-project-group="data">
             <img class="project-image" src="media/radar-icon.webp?v=2" alt="" width="384" height="384" decoding="async" loading="lazy">
             <div class="project-body">
               <h3>Procurement Radar</h3>
