@@ -1,8 +1,30 @@
-# Данила Мазов · CV
+# Данила Мазов · Fullstack-разработчик
 
-Сайт резюме и портфолио на двух языках.
+**[Открыть резюме](https://escapist001.github.io/cv/)** · [English CV](https://escapist001.github.io/cv/en.html) · [PDF на русском](pdf/Danila_Mazov_CV_RU.pdf) · [PDF in English](pdf/Danila_Mazov_CV_EN.pdf)
 
-[Резюме на русском](https://escapist001.github.io/cv/) · [English CV](https://escapist001.github.io/cv/en.html) · [Кейс «Штрихпара»](https://escapist001.github.io/cv/cases/shtrikhpara.html)
+<a href="https://escapist001.github.io/cv/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/preview/cover.jpg">
+    <img src="docs/preview/cover.webp" width="100%" alt="Разрез модели с алюминиевой крышкой, стеклом и эмалированным корпусом">
+  </picture>
+</a>
+
+В резюме я собрал шесть проектов со ссылками на демо. На сайте можно пройти короткий урок китайского, сверить инструкцию по сборке светового стола и посмотреть, как сервер узнаёт о потере связи с зарядной станцией.
+
+## Проекты
+
+| Демо | Что можно проверить |
+| --- | --- |
+| [Cartonist](https://escapist001.github.io/cartonist/) | Как 3D-модель коробки и развёртка для печати меняются при правке размеров |
+| [Pulsefold 2.0](https://escapist001.github.io/pulsefold/#AgBwDgACC1oAAgECAQIQQhBGAAACAAIAQgASNAAgICBgISRhIE0AQhAEEAIQEgQ-ABAIEEhAgBBCU29sYXIgRHJpZnSIAAUOBR0NKw05D0cPVh9kHw) | Как в одной ссылке помещается аранжировка, которую можно продолжить в браузере |
+| [Пандарин](https://escapist001.github.io/cv/pandarin/) | Когда вернётся иероглиф после ошибки в первом задании |
+| [OCPP Monitor](https://escapist001.github.io/cv/cases/ocpp.html) | Что происходит с показаниями станции, когда она перестаёт отвечать |
+| [Штрихпара 2.0](https://escapist001.github.io/cv/cases/shtrikhpara.html) | Как замена стоек светового стола влияет на инструкцию и фотографии |
+| [Радар госзаказа](https://escapist001.github.io/cv/cases/radar.html) | Как меняется сумма закупок при выборе региона и закона |
+
+## Как устроен сайт
+
+В [русской](index.html) и [английской](en.html) версиях весь текст и ссылки есть в HTML. Для первого экрана я сделал модель в Blender. При нажатии «Разобрать объект» [загрузчик](artwork.js) подключает Three.js и открывает GLB. Если WebGL недоступен или выбрано сокращение движения, вместо анимации появляется готовый кадр.
 
 ## Локальный запуск
 
@@ -10,13 +32,7 @@
 python -m http.server 8000
 ```
 
-Открой [localhost:8000](http://localhost:8000/). Сборка и установка пакетов не требуются.
-
-- `index.html` и `en.html` — резюме и ссылки на проекты.
-- `styles.css` и `app.js` — оформление, переключение темы и навигация.
-- `pandarin/` и `cases/` — четыре двуязычных кейса. Демонстрации работают в браузере с учебными сценариями, а ссылки ведут к исходникам открытых проектов.
-- `artwork.js` и `media/cut/` — 3D-разрез на главной. Three.js и GLB загружаются при открытии объекта; при отключённой анимации или недоступном WebGL используется отдельный рендер.
-- `pdf/` — версии резюме для скачивания.
+Открой [localhost:8000](http://localhost:8000/). Все файлы для просмотра уже есть в репозитории.
 
 ## Проверка и сборка виджета
 
@@ -26,15 +42,15 @@ npm --prefix tools/viewer ci
 npm --prefix tools/viewer run build
 ```
 
-Сборка обновляет локальный модуль `media/cut/viewer.js`. Исходник модели и студийных кадров находится в `tools/make-cut.py`. Карты нормалей и шероховатости генерирует `tools/make-cut-textures.py`. Сцены кейсов собирают `tools/make-ocpp-radar-art.py` и `tools/make-pandarin-planner-art.py`. Для отражений используется [Studio Small 09 от Sergej Majboroda](https://polyhaven.com/a/studio_small_09), CC0. Для обычного запуска используются готовые файлы.
+Сборка обновляет модуль `media/cut/viewer.js`. Исходник модели и студийных кадров находится в `tools/make-cut.py`. Карты нормалей и шероховатости генерирует `tools/make-cut-textures.py`. Сцены кейсов собирают `tools/make-ocpp-radar-art.py` и `tools/make-pandarin-planner-art.py`. Для отражений используется [Studio Small 09 от Sergej Majboroda](https://polyhaven.com/a/studio_small_09), CC0. Для обычного запуска используются готовые файлы.
 
-Модуль просмотра светового стола, GLB и кадры R3/R4 взяты из [версии «Штрихпары» d84aaf7](https://github.com/escapist001/shtrikhpara/tree/d84aaf793308910059e894f0d1f1bab45ac51961). Для пересборки модуля установите зависимости в обоих репозиториях и передайте путь к исходнику. Контрольные суммы кадров совпадают с манифестом, полученным командой `go run ./cmd/revision -check -decisions examples/resolved.json` в репозитории «Штрихпары».
+Модуль просмотра светового стола, GLB и кадры R3/R4 я взял из [версии «Штрихпары» d84aaf7](https://github.com/escapist001/shtrikhpara/tree/d84aaf793308910059e894f0d1f1bab45ac51961). Для пересборки модуля установи зависимости в обоих репозиториях и передай путь к исходнику. Контрольные суммы кадров совпадают с манифестом, полученным командой `go run ./cmd/revision -check -decisions examples/resolved.json` в репозитории «Штрихпары».
 
 ```sh
 npm --prefix tools/viewer run build:shtrikhpara -- /path/to/shtrikhpara/web/src/viewer/tableViewer.ts
 blender -b --python tools/make-shtrikhpara-icon.py -- icon.png
 ```
 
-Исходник рендера иконки создаёт прозрачный PNG. Для карточки используется WebP 384 × 384. [Лицензия Three.js](media/cut/LICENSE-three.txt)
+Для карточки я сохранил прозрачный PNG из Blender в формате WebP, 384 × 384 пикселя. [Лицензия Three.js](media/cut/LICENSE-three.txt)
 
 GitHub Pages публикует статические файлы из корня ветки `main`.
