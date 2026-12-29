@@ -68,7 +68,9 @@
         if (active) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       });
-      language.href = languagePath + (current?.hash || selected);
+      const tech = new URLSearchParams(location.search).get('tech');
+      const query = tech && document.querySelector('.project-list') ? '?tech=' + encodeURIComponent(tech) : '';
+      language.href = languagePath + query + (current?.hash || selected);
     }
 
     function scheduleUpdate() {
@@ -83,6 +85,10 @@
         scheduleUpdate();
       });
     }
+    window.addEventListener('projectfilter', () => {
+      selected = '#projects';
+      update();
+    });
     window.addEventListener('hashchange', () => {
       selected = knownHash(location.hash);
       scheduleUpdate();

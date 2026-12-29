@@ -13,6 +13,8 @@
 
 ## Проекты
 
+Можно открыть сразу работы на [Three.js](https://escapist001.github.io/cv/?tech=three.js#projects), [Python](https://escapist001.github.io/cv/?tech=python#projects) или [React](https://escapist001.github.io/cv/?tech=react#projects). Выбор сохраняется в ссылке и при смене языка. При печати видны все шесть проектов.
+
 | Демо | Что можно проверить |
 | --- | --- |
 | [Cartonist](https://escapist001.github.io/cartonist/) | Как 3D-модель коробки и развёртка для печати меняются при правке размеров |
