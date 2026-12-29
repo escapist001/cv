@@ -7,6 +7,33 @@ import { runInNewContext } from 'node:vm';
 const cases = new URL('../cases/', import.meta.url);
 const read = (file) => readFile(new URL(file, cases), 'utf8');
 
+test('обе версии резюме открывают Cartonist и одну и ту же аранжировку Pulsefold', async () => {
+  const tracks = new Set();
+  for (const [file, language] of [['index.html', 'RU'], ['en.html', 'EN']]) {
+    const cv = await read('../' + file);
+    const cards = cv.match(/<article class="project">[\s\S]*?<\/article>/g);
+    assert.ok(cv.includes('class="first-project">· Cartonist</span>'));
+    for (const [i, name] of ['cartonist', 'pulsefold'].entries()) {
+      const card = cards[i];
+      assert.ok(card.includes(`href="https://github.com/escapist001/${name}"`));
+      assert.ok(card.includes(`href="https://escapist001.github.io/${name}/`));
+      const icon = `media/${name}-icon.webp`;
+      assert.ok(card.includes(`src="${icon}"`));
+      const image = await readFile(new URL('../' + icon, import.meta.url));
+      assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+    }
+    // В адресе после решётки хранится аранжировка для демо.
+    const score = cards[1].match(/pulsefold\/#([\w-]+)"/);
+    assert.ok(score);
+    tracks.add(score[1]);
+    const pdf = `pdf/Danila_Mazov_CV_${language}.pdf`;
+    assert.ok(cv.includes(`href="${pdf}" download`));
+    const document = await readFile(new URL('../' + pdf, import.meta.url));
+    assert.equal(document.toString('ascii', 0, 5), '%PDF-');
+  }
+  assert.equal(tracks.size, 1);
+});
+
 for (const [slug, repo, marker, count] of [
   ['ocpp', 'ocpp-monitor', 'data-event=', 5],
   ['radar', 'edu-procurement', 'data-lot=', 6],
