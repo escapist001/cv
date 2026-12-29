@@ -5,7 +5,7 @@
 <a href="https://escapist001.github.io/cv/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/preview/cover.jpg">
-    <img src="docs/preview/cover.webp" width="100%" alt="Разрез модели с алюминиевой крышкой, стеклом и эмалированным корпусом">
+    <img src="docs/preview/cover.webp" width="100%" alt="В резюме Данилы Мазова фильтр по стеку переключает проекты на Three.js, Python и React">
   </picture>
 </a>
 
