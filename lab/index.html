@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <title>Данила Мазов · Девять проектов</title>
+    <meta
+      name="description"
+      content="Девять проектов Данилы Мазова. Рабочие демо, короткие сценарии и открытый код."
+    />
+    <link rel="stylesheet" href="../media/fonts/fonts.css" />
+    <link rel="stylesheet" href="./lab.css" />
+    <script defer src="./lab.js"></script>
+  </head>
+  <body>
+    <header>
+      <a id="owner" href="../">Данила Мазов</a>
+      <div><button id="lang">EN</button><a href="https://github.com/escapist001">GitHub ↗</a></div>
+    </header>
+    <main>
+      <article>
+        <section id="copy" aria-live="polite">
+          <div class="info"><span id="counter"></span><span id="tools"></span></div>
+          <h1></h1>
+          <h2></h2>
+          <p id="description"></p>
+          <div class="links">
+            <a id="demo" target="_blank" rel="noopener"></a
+            ><a id="code" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </section>
+        <div id="canvas">
+          <div id="modes" role="group">
+            <button data-size="1400" aria-pressed="true"></button>
+            <button data-size="390" aria-pressed="false"></button>
+            <button data-size="cover" aria-pressed="false"></button>
+          </div>
+          <button id="frame"><img id="shot" alt="" /><span aria-hidden="true">⤢</span></button>
+        </div>
+      </article>
+      <nav>
+        <div class="heading">
+          <b id="catalog"></b>
+          <div><button id="back">←</button><button id="forward">→</button></div>
+        </div>
+        <div id="strip"></div>
+      </nav>
+      <noscript
+        >Для просмотра включи JavaScript.
+        <a href="https://github.com/escapist001">Все проекты на GitHub</a></noscript
+      >
+    </main>
+    <dialog>
+      <form method="dialog"><button id="close">×</button></form>
+      <img alt="" />
+    </dialog>
+  </body>
+</html>

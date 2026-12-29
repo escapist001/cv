@@ -643,3 +643,6 @@ main:focus { outline: none; }
   @keyframes film-enter { from { opacity: 0; transform: translateY(10px) scale(.98); } }
 }
 @media print { .film, .film-link { display: none !important; } }
+
+.lab-link { display:inline-flex; min-height:44px; align-items:center; font-size:.94rem; font-weight:600; color:var(--accent); text-underline-offset:.2em; }
+@media print { .lab-link { display:none; } }

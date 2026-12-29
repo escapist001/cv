@@ -1,6 +1,6 @@
 # Данила Мазов · Fullstack-разработчик
 
-**[Открыть резюме](https://escapist001.github.io/cv/)** · [English CV](https://escapist001.github.io/cv/en.html) · [PDF на русском](pdf/Danila_Mazov_CV_RU.pdf) · [PDF in English](pdf/Danila_Mazov_CV_EN.pdf)
+**[Открыть резюме](https://escapist001.github.io/cv/)** · [Галерея девяти проектов](https://escapist001.github.io/cv/lab/) · [English CV](https://escapist001.github.io/cv/en.html) · [PDF на русском](pdf/Danila_Mazov_CV_RU.pdf) · [PDF in English](pdf/Danila_Mazov_CV_EN.pdf)
 
 <a href="https://escapist001.github.io/cv/">
   <picture>
