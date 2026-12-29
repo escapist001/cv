@@ -1,8 +1,8 @@
-"""Предметные сцены для двух кейсов CV.
+"""Настольный календарь для планера Telegram.
 
-blender -b --threads 2 --python tools/make-pandarin-planner-art.py -- OUTPUT --width 3840
+blender -b --threads 2 --python tools/make-planner-art.py -- OUTPUT --width 3840
 
-Модели и материалы строятся при запуске. Для надписей нужны Arial и FangSong из Windows.
+Модели и материалы строятся при запуске. Для надписей нужен Arial из Windows.
 """
 import argparse
 import calendar
@@ -155,26 +155,6 @@ def slab(name, dimensions, origin, material, *, corner=.08, edge=.012, orientati
     return bevel(obj, edge)
 
 
-def tray_rim(name, dimensions, aperture, origin, material):
-    width, depth, height = dimensions
-    open_width, open_depth = aperture
-    outside = rounded_outline(width, depth, .27)
-    inside = rounded_outline(open_width, open_depth, .17)
-    parts = [(outside, -height / 2), (outside, height / 2),
-             (inside, height / 2), (inside, -height / 2)]
-    vertices = [(x, y, z) for ring, z in parts for x, y in ring]
-    count = len(outside)
-    faces = []
-    for side in range(4):
-        begin, end = side * count, (side + 1) % 4 * count
-        faces.extend((begin + j, begin + (j + 1) % count,
-                      end + (j + 1) % count, end + j) for j in range(count))
-    obj = mesh_object(name, vertices, faces, material, origin)
-    for face in obj.data.polygons:
-        face.use_smooth = face.index // count % 2 == 0
-    return bevel(obj, .032, 6)
-
-
 def cylinder(name, radius, depth, location, material, *, edges=.008, axis=None, vertices=64):
     bpy.ops.mesh.primitive_cylinder_add(vertices=vertices, radius=radius, depth=depth, location=location)
     obj = bpy.context.object
@@ -257,7 +237,7 @@ def softbox(name, xyz, energy, color, size, length, target):
     aim(obj, target)
 
 
-def studio(args, kind):
+def studio(args):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     palette = materials()
     scene = bpy.context.scene
@@ -280,16 +260,10 @@ def studio(args, kind):
     lens.dof.aperture_fstop = 9
     camera = bpy.data.objects.new("Предметный портрет", lens)
     scene.collection.objects.link(camera)
-    if kind == "queue-art":
-        lens.lens = 52
-        camera.location = (4.65, -8.7, 5.6)
-        aim(camera, (.04, .03, .67))
-        lens.dof.focus_distance = (camera.location - Vector((0, -.38, 1.07))).length
-    else:
-        lens.lens = 56
-        camera.location = (5.0, -8.7, 4.65)
-        aim(camera, (.04, -.04, 1.015))
-        lens.dof.focus_distance = (camera.location - Vector((-.28, -.23, 1.18))).length
+    lens.lens = 56
+    camera.location = (5.0, -8.7, 4.65)
+    aim(camera, (.04, -.04, 1.015))
+    lens.dof.focus_distance = (camera.location - Vector((-.28, -.23, 1.18))).length
     scene.camera = camera
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "AgX - Medium High Contrast"
@@ -317,53 +291,6 @@ def studio(args, kind):
     scene.render.image_settings.color_mode = "RGB"
     scene.render.image_settings.color_depth = "16" if args.width >= 3840 else "8"
     return scene, palette
-
-
-def build_queue(palette):
-    alu, red, felt = (palette[key] for key in ("alu", "red", "felt"))
-    paper, cream = palette["paper"], palette["cream"]
-    ink, faint, mark = (palette[key] for key in ("ink", "faint", "mark"))
-    latin = font_file("arial.ttf")
-    hanzi = font_file("STFANGSO.TTF")
-
-    for x in (-1.32, 1.32):
-        for y in (-.87, .87):
-            cylinder("Опорная резиновая ножка", .15, .043, (x, y, .022), felt)
-    slab("Цельнофрезерованное основание", (3.77, 2.83, .195), (0, 0, .151), alu, corner=.29, edge=.036)
-    tray_rim("Окантовка лотка с внутренней фаской", (3.76, 2.82, .325), (3.47, 2.53), (0, 0, .339), alu)
-    slab("Вкладыш из плотного войлока", (3.43, 2.5, .046), (0, 0, .274), felt, corner=.18, edge=.012)
-    for x in (-1.44, 1.44):
-        slab("Продольная направляющая", (.085, 2.23, .055), (x, .04, .317), alu, corner=.041, edge=.012)
-    slab("Утопленная эмалевая планка", (1.98, .225, .044), (-.34, -1.353, .427), red, corner=.054,
-         edge=.011)
-    # Маленькие шлицы и прорезь читаются на бликах. Они объясняют, как собран лоток.
-    for x in (-1.43, 1.43):
-        cylinder("Потайной винт направляющей", .055, .019, (x, -.93, .349), palette["bright"], edges=.005)
-        slab("Шлиц винта", (.071, .013, .003), (x, -.93, .359), ink, corner=.005, edge=.001)
-
-    rng = random.Random(12)
-    for group, y in enumerate((-.20, .30, .80)):
-        for index in range(6):
-            height = 1.27 + rng.uniform(-.015, .015)
-            frame = plane_frame((-.01 + rng.uniform(-.026, .026), y + index * .026, .313 + height * .48), 13,
-                                rng.uniform(-.8, .8))
-            sheet("Многослойная картотека", frame, paper if index % 3 else cream, 2.82, height, .018,
-                  corner=.071, edge=.004)
-        frame = plane_frame((.0, y + .17, .975 + group * .032), 13)
-        sheet("Жёсткий разделитель", frame, alu, 2.97, 1.36, .042, corner=.07, edge=.012)
-        tab_u = (-.94, 0, .94)[group]
-        sheet("Вкладка разделителя", frame, red, .66, .315, .049, at=(tab_u, .744, .005), corner=.073, edge=.012)
-        print_text("Номер секции", f"{group + 2:02}", frame, (tab_u, .736, .031), .09, paper, latin, align="CENTER")
-
-    pulled = plane_frame((-.04, -.77, 1.11), 16, -3)
-    sheet("Выдвинутая карточка А", pulled, paper, 2.88, 1.68, .049, corner=.105, edge=.010)
-    sheet("Тонкая терракотовая линия", pulled, mark, 2.34, .011, .0011, at=(0, .42, .026),
-          corner=.003, edge=0)
-    print_text("Тип карточки", "P A N D A R I N", pulled, (-1.17, .53, .026), .125, ink, latin)
-    print_text("Номер карточки", "01", pulled, (1.165, .53, .026), .114, mark, latin, align="RIGHT")
-    print_text("Человек", "人", pulled, (.025, -.36, .027), .77, mark, hanzi, align="CENTER")
-    print_text("Произношение", "rén", pulled, (.0, -.59, .026), .145, ink, latin, align="CENTER")
-    print_text("Коллекция", "A", pulled, (-1.165, -.61, .026), .127, faint, latin)
 
 
 def hole_cutter(frame, positions):
@@ -479,19 +406,16 @@ def build_planner(palette):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--scene", choices=("queue-art", "planner", "all"), default="all")
     parser.add_argument("--width", type=int, default=1920)
     parser.add_argument("--samples", type=int, default=24)
     parser.add_argument("--threads", type=int, choices=(1, 2, 3), default=2)
     parser.add_argument("--eevee", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     args.output.mkdir(parents=True, exist_ok=True)
-    for kind, build in (("queue-art", build_queue), ("planner", build_planner)):
-        if args.scene in (kind, "all"):
-            scene, palette = studio(args, kind)
-            build(palette)
-            scene.render.filepath = str((args.output / f"{kind}.png").resolve())
-            bpy.ops.render.render(write_still=True)
+    scene, palette = studio(args)
+    build_planner(palette)
+    scene.render.filepath = str((args.output / "planner.png").resolve())
+    bpy.ops.render.render(write_still=True)
 
 
 if __name__ == "__main__":

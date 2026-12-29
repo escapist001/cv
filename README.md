@@ -9,7 +9,7 @@
   </picture>
 </a>
 
-В резюме я собрал шесть проектов со ссылками на демо. На сайте можно пройти короткий урок китайского, сверить инструкцию по сборке светового стола и посмотреть, как сервер узнаёт о потере связи с зарядной станцией.
+В резюме шесть проектов с демо. На сайте можно сверить инструкцию по сборке светового стола и посмотреть, как сервер узнаёт о потере связи с зарядной станцией.
 
 ## Проекты
 
@@ -17,7 +17,7 @@
 | --- | --- |
 | [Cartonist](https://escapist001.github.io/cartonist/) | Как 3D-модель коробки и развёртка для печати меняются при правке размеров |
 | [Pulsefold 2.0](https://escapist001.github.io/pulsefold/#AgBwDgACC1oAAgECAQIQQhBGAAACAAIAQgASNAAgICBgISRhIE0AQhAEEAIQEgQ-ABAIEEhAgBBCU29sYXIgRHJpZnSIAAUOBR0NKw05D0cPVh9kHw) | Как в одной ссылке помещается аранжировка, которую можно продолжить в браузере |
-| [Пандарин](https://escapist001.github.io/cv/pandarin/) | Когда вернётся иероглиф после ошибки в первом задании |
+| [Планер для Telegram](https://escapist001.github.io/tg-planner/) | Как бот находит срок и повторение в задаче «каждый вторник в 10 проверить сборку» |
 | [OCPP Monitor](https://escapist001.github.io/cv/cases/ocpp.html) | Что происходит с показаниями станции, когда она перестаёт отвечать |
 | [Штрихпара 2.0](https://escapist001.github.io/cv/cases/shtrikhpara.html) | Как замена стоек светового стола влияет на инструкцию и фотографии |
 | [Радар госзаказа](https://escapist001.github.io/cv/cases/radar.html) | Как меняется сумма закупок при выборе региона и закона |
@@ -42,7 +42,7 @@ npm --prefix tools/viewer ci
 npm --prefix tools/viewer run build
 ```
 
-Сборка обновляет модуль `media/cut/viewer.js`. Исходник модели и студийных кадров находится в `tools/make-cut.py`. Карты нормалей и шероховатости генерирует `tools/make-cut-textures.py`. Сцены кейсов собирают `tools/make-ocpp-radar-art.py` и `tools/make-pandarin-planner-art.py`. Для отражений используется [Studio Small 09 от Sergej Majboroda](https://polyhaven.com/a/studio_small_09), CC0. Для обычного запуска используются готовые файлы.
+Сборка обновляет модуль `media/cut/viewer.js`. Исходник модели и студийных кадров находится в `tools/make-cut.py`. Карты нормалей и шероховатости генерирует `tools/make-cut-textures.py`. Сцены радара, зарядной станции и планера собирают `tools/make-ocpp-radar-art.py` и `tools/make-planner-art.py`. Для отражений используется [Studio Small 09 от Sergej Majboroda](https://polyhaven.com/a/studio_small_09), CC0. Для обычного запуска используются готовые файлы.
 
 Модуль просмотра светового стола, GLB и кадры R3/R4 я взял из [версии «Штрихпары» d84aaf7](https://github.com/escapist001/shtrikhpara/tree/d84aaf793308910059e894f0d1f1bab45ac51961). Для пересборки модуля установи зависимости в обоих репозиториях и передай путь к исходнику. Контрольные суммы кадров совпадают с манифестом, полученным командой `go run ./cmd/revision -check -decisions examples/resolved.json` в репозитории «Штрихпары».
 

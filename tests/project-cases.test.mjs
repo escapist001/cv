@@ -34,6 +34,38 @@ test('обе версии резюме открывают Cartonist и одну 
   assert.equal(tracks.size, 1);
 });
 
+test('планер открывает работающий парсер и исходники прямо из обеих версий CV', async () => {
+  for (const [front, title] of [['index.html', 'Планер для Telegram'], ['en.html', 'Telegram Planner']]) {
+    const cv = await read('../' + front);
+    const cards = cv.match(/<article class="project">[\s\S]*?<\/article>/g);
+    assert.equal(cards.length, 6);
+    const planner = cards.find(card => card.includes(`<h3>${title}</h3>`));
+    assert.ok(planner);
+    assert.ok(planner.includes('href="https://escapist001.github.io/tg-planner/"'));
+    assert.ok(planner.includes('href="https://github.com/escapist001/tg-planner"'));
+    assert.ok(planner.includes('src="media/planner-icon.webp"'));
+    assert.doesNotMatch(cv, /cases\/planner/);
+  }
+  const image = await readFile(new URL('../media/planner-icon.webp', import.meta.url));
+  assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+});
+
+test('каждый кейс подхватывает тему сайта до показа содержимого', async () => {
+  const theme = await read('theme.js');
+  for (const slug of ['ocpp', 'radar', 'shtrikhpara']) {
+    for (const suffix of ['', '-en']) {
+      const page = await read(slug + suffix + '.html');
+      assert.match(page.split('</head>')[0], /<script src="theme\.js"><\/script>/);
+    }
+  }
+  for (const value of ['light', 'dark', 'invalid']) {
+    const dataset = {};
+    const localStorage = { getItem: key => key === 'cv-theme' ? value : null };
+    runInNewContext(theme, { document: { documentElement: { dataset } }, localStorage });
+    assert.equal(dataset.theme, value === 'invalid' ? undefined : value);
+  }
+});
+
 for (const [slug, repo, marker, count] of [
   ['ocpp', 'ocpp-monitor', 'data-event=', 5],
   ['radar', 'edu-procurement', 'data-lot=', 6],
@@ -72,7 +104,6 @@ test('Штрихпара: обе версии CV ведут к кейсу, ка�
       assert.ok(cv.includes(`href="${url}"`));
       assert.ok(page.includes(`href="${url}"`));
     }
-    assert.doesNotMatch(cv, /tg-planner|cases\/planner/);
     assert.ok(page.includes(`href="../${front}#projects"`));
     assert.ok(page.includes(`href="${alternate}"`));
     assert.ok(page.includes(`<h2 id="example-title">${heading}</h2>`));
