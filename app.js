@@ -163,3 +163,31 @@
     });
   }
 })();
+
+// Ролик загружается по жесту пользователя. Без поддержки dialog
+// обычная ссылка откроет его в системном плеере.
+document.addEventListener('DOMContentLoaded', () => {
+  const film = document.querySelector('.film');
+  const link = document.querySelector('.film-link');
+  if (!film?.showModal || !link) return;
+  const player = film.querySelector('video');
+  link.setAttribute('aria-haspopup', 'dialog');
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    film.showModal();
+    player.src = link.href;
+    player.play().catch(() => {});
+  });
+  film.addEventListener('close', () => {
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    link.focus({ preventScroll: true });
+  });
+  film.addEventListener('click', event => {
+    if (event.target !== film) return;
+    const rect = film.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) film.close();
+  });
+}, { once: true });

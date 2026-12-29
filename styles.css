@@ -620,3 +620,26 @@ main:focus { outline: none; }
   .project-filter { display: none; }
   .project-list .project[hidden] { display: block !important; }
 }
+
+.film {
+  background: var(--paper);
+  color: var(--ink);
+  padding: .3rem .85rem;
+  width: min(94vw, 32rem, calc(80dvh - 5rem));
+  min-width: min(94vw, 18rem);
+  border-radius: 1.15rem;
+  border: 1px solid var(--rule);
+  max-height: 94dvh;
+  margin: auto;
+}
+.film::backdrop { background: rgb(17 24 30 / .66); backdrop-filter: blur(12px); }
+.film > div { display: flex; align-items: center; justify-content: space-between; gap: .45rem; }
+.film h2 { font-weight: 650; line-height: 1.3; font-size: 1.05rem; margin: 0; }
+.film button { width: 44px; height: 44px; font-size: 1.6rem; border: 0; background: none; cursor: pointer; }
+.film video { width: 100%; aspect-ratio: 4 / 5; border-radius: .6rem; display: block; background: var(--panel); }
+.film > a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: .95rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .film[open] { animation: film-enter .25s var(--ease); }
+  @keyframes film-enter { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+}
+@media print { .film, .film-link { display: none !important; } }

@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="media/fonts/fonts.css">
   <link rel="stylesheet" href="styles.css?v=9">
   <script src="project-filter.js" defer></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
   <script type="module" src="artwork.js?v=7"></script>
 </head>
 <body>
@@ -175,6 +175,19 @@
             </div>
           </article>
           <article class="project">
+            <img class="project-image" src="media/ridgecut-icon.webp" alt="" width="384" height="384" decoding="async">
+            <div class="project-body">
+              <h3>Ridgecut</h3>
+              <p>Built an interactive relief map from a GPX track. Hikers can compare climbs, trim a private stretch and make a short film in the browser. I moved GPX parsing and terrain shading into Web Workers.</p>
+              <p class="project-stack">TypeScript · React · Three.js · WebCodecs</p>
+              <div class="project-links">
+                <a href="https://escapist001.github.io/ridgecut/" target="_blank" rel="noopener">Explore map <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M6 6h8v8"/></svg></a>
+                <a class="film-link" href="media/ridgecut.mp4">Film · 6 s <svg viewBox="0 0 18 18" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M5 3.2v11.6l10-5.8z"/></svg></a>
+                <a href="https://github.com/escapist001/ridgecut" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M6 6h8v8"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="project">
             <img class="project-image" src="media/planner-icon.webp" alt="" width="384" height="384" decoding="async">
             <div class="project-body">
               <h3>Telegram Planner</h3>
@@ -260,5 +273,10 @@
     </section>
   </main>
   <footer class="wrap footer">© 2026 Danila Mazov</footer>
+  <dialog class="film" aria-labelledby="film-title">
+    <div><h2 id="film-title">Ridgecut · Matterhorn</h2><form method="dialog"><button aria-label="Close">×</button></form></div>
+    <video playsinline controls muted preload="none" aria-label="Silent route film showing camp, moraine and ridge on the Matterhorn."></video>
+    <a href="https://escapist001.github.io/ridgecut/" target="_blank" rel="noopener">Open the editor ↗</a>
+  </dialog>
 </body>
 </html>

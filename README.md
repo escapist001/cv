@@ -9,16 +9,17 @@
   </picture>
 </a>
 
-В резюме шесть проектов с демо. На сайте можно сверить инструкцию по сборке светового стола и посмотреть, как сервер узнаёт о потере связи с зарядной станцией.
+В резюме семь проектов с демо. На сайте можно сверить инструкцию по сборке светового стола и посмотреть, как сервер узнаёт о потере связи с зарядной станцией.
 
 ## Проекты
 
-Можно открыть сразу работы на [Three.js](https://escapist001.github.io/cv/?tech=three.js#projects), [Python](https://escapist001.github.io/cv/?tech=python#projects) или [React](https://escapist001.github.io/cv/?tech=react#projects). Выбор сохраняется в ссылке и при смене языка. При печати видны все шесть проектов.
+Можно открыть сразу работы на [Three.js](https://escapist001.github.io/cv/?tech=three.js#projects), [Python](https://escapist001.github.io/cv/?tech=python#projects) или [React](https://escapist001.github.io/cv/?tech=react#projects). Выбор сохраняется в ссылке и при смене языка. При печати видны все семь проектов.
 
 | Демо | Что можно проверить |
 | --- | --- |
 | [Cartonist](https://escapist001.github.io/cartonist/) | Как 3D-модель коробки и развёртка для печати меняются при правке размеров |
 | [Pulsefold 2.0](https://escapist001.github.io/pulsefold/#AgBwDgACC1oAAgECAQIQQhBGAAACAAIAQgASNAAgICBgISRhIE0AQhAEEAIQEgQ-ABAIEEhAgBBCU29sYXIgRHJpZnSIAAUOBR0NKw05D0cPVh9kHw) | Как в одной ссылке помещается аранжировка, которую можно продолжить в браузере |
+| [Ridgecut](https://escapist001.github.io/ridgecut/) | Как сравнить два подъёма и превратить запись с часов в [короткий ролик](media/ridgecut.mp4) |
 | [Планер для Telegram](https://escapist001.github.io/tg-planner/) | Как бот находит срок и повторение в задаче «каждый вторник в 10 проверить сборку» |
 | [OCPP Monitor](https://escapist001.github.io/cv/cases/ocpp.html) | Что происходит с показаниями станции, когда она перестаёт отвечать |
 | [Штрихпара 2.0](https://escapist001.github.io/cv/cases/shtrikhpara.html) | Как замена стоек светового стола влияет на инструкцию и фотографии |
@@ -56,3 +57,5 @@ blender -b --python tools/make-shtrikhpara-icon.py -- icon.png
 Для карточки я сохранил прозрачный PNG из Blender в формате WebP, 384 × 384 пикселя. [Лицензия Three.js](media/cut/LICENSE-three.txt)
 
 GitHub Pages публикует статические файлы из корня ветки `main`.
+
+Рельеф Маттерхорна в ролике Ridgecut основан на данных Copernicus EU-DEM и Mapzen. [Источники и условия](https://github.com/escapist001/ridgecut/blob/main/CREDITS.md).
